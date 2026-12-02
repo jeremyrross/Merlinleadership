@@ -12,12 +12,9 @@ export default function SiteHeader() {
         <Link href="/" className="flex items-end gap-2.5 shrink-0" aria-label={site.name}>
           <Image src={logoMark} alt="" height={54} className="h-10 sm:h-[54px] w-auto" priority />
           {/* "Leadership" sits on the wordmark's baseline (nudged up 3px from the measured baseline, by request).
-              The descriptor hangs just below it. Both hidden on phones for space. */}
-          <span className="hidden sm:block relative font-logo text-[29px] leading-none text-teal-700 mb-[12px]" aria-hidden>
+              Hidden on phones for space. */}
+          <span className="hidden sm:block font-logo text-[29px] leading-none text-teal-700 mb-[12px]" aria-hidden>
             Leadership
-            <span className="absolute left-px top-[calc(100%+3px)] whitespace-nowrap font-sans font-medium text-[9px] tracking-[0.2em] uppercase text-[#7a9fa8]">
-              Essays on Leadership
-            </span>
           </span>
         </Link>
 

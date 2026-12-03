@@ -79,8 +79,8 @@ export default function AboutPage() {
               <Button href={`mailto:${site.email}`} variant="secondary" size="lg">
                 Email me
               </Button>
-              <Button href={site.linkedinUrl} variant="secondary" size="lg">
-                LinkedIn
+              <Button href={site.substackUrl} variant="secondary" size="lg">
+                Substack
               </Button>
             </div>
           </div>

@@ -161,8 +161,7 @@ export default async function PostPage({
 
         <div className="mt-14 pt-9 border-t border-neutral-200 flex flex-wrap gap-5 items-center justify-between">
           <p className="text-base text-neutral-600 max-w-[34ch]">
-            If this was useful, sign up for new essays, leadership tips and what
-            I&apos;m learning.
+            Good leaders keep learning. Don&apos;t let this be where you stop.
           </p>
           <Button href="/#subscribe" variant="primary" size="lg">
             Keep growing

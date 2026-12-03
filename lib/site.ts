@@ -13,6 +13,7 @@ export const site = {
   // request); re-add it there once a PO box or business address is set.
   // Kept in an env var, not in code, because this repo is public.
   mailingAddress: process.env.MAILING_ADDRESS ?? "",
+  substackUrl: "https://merlinleadership.substack.com",
   nav: [
     { label: "Home", href: "/" },
     { label: "Essays", href: "/posts" },

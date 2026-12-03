@@ -41,6 +41,14 @@ export default function SiteFooter() {
           >
             LinkedIn
           </a>
+          <a
+            href={site.substackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-neutral-400 hover:text-white transition-colors"
+          >
+            Substack
+          </a>
           <a href="/feed.xml" className="text-sm text-neutral-400 hover:text-white transition-colors">
             RSS
           </a>

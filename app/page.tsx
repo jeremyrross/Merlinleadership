@@ -211,7 +211,7 @@ export default async function Home() {
             </h2>
             <p className="mt-4 text-base text-neutral-300 max-w-[46ch]">
               Sign up for my new posts, plus leadership insights and
-              practical tips, cutting-edge research, and what I&apos;m learning along
+              practical tips, tools to try with your team, and what I&apos;m learning along
               the way.
             </p>
           </div>

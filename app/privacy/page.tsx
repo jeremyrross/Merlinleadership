@@ -36,7 +36,7 @@ export default function Privacy() {
             <strong className="text-neutral-900 font-medium">When you visit</strong> the
             site, we collect anonymous traffic statistics, such as which pages
             are viewed, your country, and your browser type. These statistics do not use
-            cookies and is not used to identify you personally.
+            cookies and are not used to identify you personally.
           </p>
         </section>
 

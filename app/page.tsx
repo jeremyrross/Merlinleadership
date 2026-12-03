@@ -210,7 +210,7 @@ export default async function Home() {
               What creates the world&apos;s best leaders?
             </h2>
             <p className="mt-4 text-base text-neutral-300 max-w-[46ch]">
-              Sign up for my new essays and posts, plus leadership insights and
+              Sign up for my new posts, plus leadership insights and
               practical tips, cutting-edge research, and what I&apos;m learning along
               the way.
             </p>

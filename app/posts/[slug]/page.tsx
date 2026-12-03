@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SubstackEmbed from "@/components/SubstackEmbed";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -13,7 +14,6 @@ import MdxContent from "@/components/MdxContent";
 import ShareLinks from "@/components/ShareLinks";
 import PostCard from "@/components/PostCard";
 import AuthorBox from "@/components/AuthorBox";
-import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 
 export const revalidate = 300;
@@ -163,9 +163,9 @@ export default async function PostPage({
           <p className="text-base text-neutral-600 max-w-[34ch]">
             Good leaders keep learning. Don&apos;t let this be where you stop.
           </p>
-          <Button href="/#subscribe" variant="primary" size="lg">
-            Keep growing
-          </Button>
+          <div className="w-full sm:w-[420px]">
+            <SubstackEmbed />
+          </div>
         </div>
       </article>
 

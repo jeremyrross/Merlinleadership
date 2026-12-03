@@ -159,11 +159,11 @@ export default async function PostPage({
           <AuthorBox author={author} />
         </div>
 
-        <div className="mt-14 pt-9 border-t border-neutral-200 flex flex-wrap gap-5 items-center justify-between">
+        <div className="mt-14 pt-9 border-t border-neutral-200 flex flex-col gap-4 items-start">
           <p className="text-base text-neutral-600 max-w-[34ch]">
             Good leaders keep learning. Don&apos;t let this be where you stop.
           </p>
-          <div className="w-full sm:w-[420px]">
+          <div className="w-full max-w-[360px]">
             <SubstackEmbed />
           </div>
         </div>

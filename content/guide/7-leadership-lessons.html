@@ -5,7 +5,7 @@
 <title>7 Leadership Lessons, learned in the field</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Source+Serif+4:wght@400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #103f4c;
@@ -75,6 +75,11 @@
   .callout-label { font-size: 9.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal-600); font-weight: 700; }
   .callout-text { font-family: Lora, Georgia, serif; font-style: italic; font-weight: 500; font-size: 14.5pt; line-height: 1.45; color: var(--navy); text-wrap: pretty; }
 
+  .lockup { display: flex; align-items: flex-end; gap: 0.08in; }
+  .lockup img { width: auto; display: block; }
+  .lockup span { font-family: "Source Serif 4", Georgia, serif; line-height: 1; color: var(--teal-700); }
+  .lockup.on-dark img { filter: brightness(0) invert(1); }
+  .lockup.on-dark span { color: #fff; }
   .lesson-page { padding: 1in 1.05in; display: flex; flex-direction: column; gap: 0.34in; }
   .lesson-head { display: flex; align-items: flex-start; gap: 0.3in; }
   .lesson-head-text { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
@@ -91,9 +96,9 @@
   <div style="height:2.6in;box-sizing:border-box;padding:0 1.05in;display:flex;align-items:center;justify-content:space-between;gap:0.5in;">
     <div style="display:flex;flex-direction:column;gap:6px;">
       <div style="font-size:12pt;font-weight:600;color:var(--ink);">Jeremy Ross</div>
-      <div style="font-size:11pt;color:var(--gray);">Founder, Merlin Leadership Collective</div>
+      <div style="font-size:11pt;color:var(--gray);">Founder, Merlin Leadership</div>
     </div>
-    <img src="assets/merlin-lockup.png" alt="Merlin Leadership Collective" style="width:3.7in;height:auto;display:block;">
+    <div class="lockup " role="img" aria-label="Merlin Leadership"><img src="../../public/logos/merlin-mark-transparent.png" alt="" style="height:0.7in;"><span style="font-size:27pt;margin-bottom:0.148in;">Leadership</span></div>
   </div>
 </section>
 
@@ -270,7 +275,7 @@
   <div class="body-copy">
     <p>For a stretch of time I spent a lot of energy on meditation, sitting with silence, learning to quiet a mind that had rarely been quiet before. Nobody applauded that. Nobody even knew it was happening, and honestly, nobody ever needed to.</p>
     <p>It wasn't building toward a moment where someone would notice and say something had changed. It doesn't work that way, and it's not supposed to. What it actually did was shift the trajectory I was on, quietly, into becoming a version of myself closer to who I actually wanted to be.</p>
-    <p>No one else has to see that for it to be real. No one else even has to know it happened. The work isn't for anyone else's benefit or approval. It's for the person you get to become because you did it, whether a single other soul ever notices the difference or not. Where it's mediation, reading, taking a class, or something different, improving yourself will improve your leadership, and nobody needs to know about it; but they'll experience a better version of you.</p>
+    <p>No one else has to see that for it to be real. No one else even has to know it happened. The work isn't for anyone else's benefit or approval. It's for the person you get to become because you did it, whether a single other soul ever notices the difference or not. Whether it's meditation, reading, taking a class, or something different, improving yourself will improve your leadership, and nobody needs to know about it; but they'll experience a better version of you.</p>
   </div>
   <div class="callout">
     <div class="callout-label">Lesson learned</div>
@@ -280,8 +285,8 @@
 </section>
 
 <!-- Page 10: Closing -->
-<section class="page" style="background:var(--navy);color:#fff;padding:1.1in 1.05in;display:flex;flex-direction:column;justify-content:space-between;">
-  <div style="display:flex;flex-direction:column;gap:0.34in;">
+<section class="page" style="background:var(--navy);color:#fff;padding:0.8in 1.05in 0.9in;display:flex;flex-direction:column;justify-content:space-between;">
+  <div style="display:flex;flex-direction:column;gap:0.24in;">
     <div style="width:1.1in;height:3px;background:var(--orange);"></div>
     <h2 style="margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:34pt;line-height:1.1;text-wrap:pretty;max-width:5.4in;">Thank you for getting this far</h2>
     <div style="display:flex;flex-direction:column;gap:14px;font-size:12.5pt;line-height:1.66;color:var(--teal-100);max-width:5.5in;text-wrap:pretty;">
@@ -289,20 +294,17 @@
       <p style="margin:0;">Leadership asks a lot of us, and the hard decisions don't really get easier, they just get more familiar. My genuine hope is that you keep working through them anyway. If there's a problem you need help with, ask. I believe that the world is made better through better, more caring, more capable leaders, and you are clearly trying to be one.</p>
     </div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:18px;border:1px solid rgba(255,255,255,0.28);border-radius:16px;padding:28px 30px;">
-    <div style="font-size:9.5pt;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange-light);font-weight:700;">Next step</div>
-    <div style="font-size:15pt;line-height:1.45;font-weight:600;text-wrap:pretty;">Book a free 20-minute leadership conversation.</div>
-    <div style="font-size:12pt;line-height:1.6;color:var(--teal-200);">No pitch, no prep required. Bring the thing you're stuck on.</div>
-    <div style="font-size:12.5pt;font-weight:600;color:#ffffff;">merlinleadership.com/talk</div>
+  <div style="display:flex;flex-direction:column;gap:7px;border:1px solid rgba(255,255,255,0.28);border-radius:0.15in;padding:18px 24px;">
+    <div style="font-size:9.5pt;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange-light);font-weight:700;">Keep reading</div>
+    <div style="font-size:15pt;line-height:1.45;font-weight:600;text-wrap:pretty;">Read more essays on leadership.</div>
+    <div style="font-size:12pt;line-height:1.6;color:var(--teal-200);">New ideas you can put to work with your own team.</div>
+    <div style="font-size:12.5pt;font-weight:600;color:#ffffff;"><a href="https://merlinleadership.com" style="color:inherit;text-decoration:none;">merlinleadership.com</a></div>
   </div>
-  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:0.4in;border-top:1px solid rgba(255,255,255,0.28);padding-top:20px;">
-    <div style="display:flex;flex-direction:column;gap:5px;">
-      <div style="font-size:11.5pt;font-weight:600;">Jeremy Ross</div>
-      <div style="font-size:10.5pt;color:var(--teal-200);">Founder, Merlin Leadership Collective</div>
-    </div>
-    <img src="assets/merlin-lockup.png" alt="Merlin Leadership Collective" style="width:2.1in;height:auto;display:block;filter:brightness(0) invert(1);opacity:0.9;">
+  <img src="assets/author-card.png" alt="Written by Jeremy Ross. Over twenty years leading teams and developing the leaders around them. I write about what that work has taught me." style="width:100%;height:auto;display:block;border-radius:0.15in;">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:0.4in;border-top:1px solid rgba(255,255,255,0.28);padding-top:16px;">
+    <div class="lockup on-dark" role="img" aria-label="Merlin Leadership"><img src="../../public/logos/merlin-mark-transparent.png" alt="" style="height:0.5in;"><span style="font-size:19pt;margin-bottom:0.106in;">Leadership</span></div>
   </div>
-  <div class="footer on-dark"><span>&copy; 2026 Merlin Leadership Collective. All rights reserved. &nbsp;&middot;&nbsp; September 2026 &nbsp;&middot;&nbsp; v1.0</span><span>10</span></div>
+  <div class="footer on-dark"><span>&copy; 2026 Merlin Leadership. All rights reserved. &nbsp;&middot;&nbsp; December 2026 &nbsp;&middot;&nbsp; v1.2</span><span>10</span></div>
 </section>
 
 </body>

@@ -29,7 +29,7 @@ export default function SiteHeader() {
             </Link>
           ))}
           <Button href="/#subscribe" variant="primary" size="md">
-            Get the free guide
+            Subscribe
           </Button>
           <MobileMenu items={site.nav} />
         </nav>

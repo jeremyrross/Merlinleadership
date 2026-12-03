@@ -19,12 +19,23 @@ export default function Privacy() {
           <h2 className={sectionHeading}>Information We Collect</h2>
           <p>
             <strong className="text-neutral-900 font-medium">If you sign up</strong> for
-            the free guide or updates, we collect your email address.
+            updates through the Substack form, Substack collects your email
+            address and shares it with us. The form is loaded from Substack, which
+            may set its own cookies; see its{" "}
+            <a
+              href="https://substack.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 hover:underline"
+            >
+              Privacy Policy
+            </a>
+            .
           </p>
           <p className="mt-3">
             <strong className="text-neutral-900 font-medium">When you visit</strong> the
             site, we collect anonymous traffic statistics, such as which pages
-            are viewed, your country, and your browser type. This does not use
+            are viewed, your country, and your browser type. These statistics do not use
             cookies and is not used to identify you personally.
           </p>
         </section>
@@ -32,7 +43,7 @@ export default function Privacy() {
         <section>
           <h2 className={sectionHeading}>How We Use Your Information</h2>
           <p>
-            Your email address is used to send you the guide and updates from{" "}
+            Your email address is used to send you updates from{" "}
             {site.name}. Anonymous traffic statistics are used to understand which
             writing is useful and to improve the site. We do not sell, rent, or
             share your personal information with third parties for their own
@@ -63,26 +74,19 @@ export default function Privacy() {
           <ul className="mt-3 space-y-2 list-disc pl-5">
             <li>
               <strong className="text-neutral-900 font-medium">Formspree</strong> stores
-              and delivers form submissions (signups).
+              signups made before we moved to Substack.
             </li>
             <li>
-              <strong className="text-neutral-900 font-medium">Resend</strong> sends the
-              emails we send you.
+              <strong className="text-neutral-900 font-medium">Substack</strong> handles
+              signups and sends new essays by email.
             </li>
             <li>
-              <strong className="text-neutral-900 font-medium">Cloudflare</strong> protects
-              forms from spam (Turnstile), delivers the site, and provides
-              anonymous traffic statistics. The spam check runs invisibly when
-              you use a form; see Cloudflare&apos;s{" "}
-              <a
-                href="https://www.cloudflare.com/turnstile-privacy-policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-teal-700 hover:underline"
-              >
-                Turnstile Privacy Addendum
-              </a>
-              .
+              <strong className="text-neutral-900 font-medium">Resend</strong> sent
+              emails to people who signed up before we moved to Substack.
+            </li>
+            <li>
+              <strong className="text-neutral-900 font-medium">Cloudflare</strong> delivers
+              the site and provides anonymous traffic statistics.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Vercel</strong> hosts the
@@ -111,7 +115,7 @@ export default function Privacy() {
           </p>
         </section>
 
-        <p className="text-neutral-400 text-xs pt-4">Last updated: September 2026</p>
+        <p className="text-neutral-400 text-xs pt-4">Last updated: December 2026</p>
       </div>
 
       <div className="mt-12">

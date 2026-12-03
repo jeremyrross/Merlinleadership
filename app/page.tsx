@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { TagLink } from "@/components/ui/Tag";
 import PostCard from "@/components/PostCard";
-import NewsletterForm from "@/components/NewsletterForm";
+import SubstackEmbed from "@/components/SubstackEmbed";
 import portrait from "@/public/images/jeremy-ross.jpg";
 
 export const revalidate = 300;
@@ -204,19 +204,17 @@ export default async function Home() {
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8 md:px-12 py-[clamp(48px,7vw,88px)] grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-14 items-center">
           <div>
             <div className="text-xs tracking-[0.2em] uppercase text-orange-300 mb-3.5">
-              Free guide
+              Subscribe
             </div>
             <h2 className="font-serif italic font-medium text-[clamp(1.5rem,3vw,2.2rem)] leading-[1.2] text-balance">
-              7 Leadership Lessons, learned in the field
+              New essays, straight to your inbox
             </h2>
             <p className="mt-4 text-base text-neutral-300 max-w-[46ch]">
-              Mostly through making mistakes. Seven moments that changed how I
-              lead, sent straight to your inbox, along with new essays as I
-              write them.
+              Subscribe on Substack and get each essay as I write it.
             </p>
           </div>
           <div className="rounded-lg bg-white p-6 text-neutral-900">
-            <NewsletterForm />
+            <SubstackEmbed />
           </div>
         </div>
       </section>

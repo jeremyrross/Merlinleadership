@@ -159,8 +159,8 @@ export default async function PostPage({
           <AuthorBox author={author} />
         </div>
 
-        <div className="mt-14 pt-9 border-t border-neutral-200 flex flex-col gap-4 items-start">
-          <p className="text-base text-neutral-600 max-w-[34ch]">
+        <div className="mt-14 pt-9 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_360px] gap-4 items-start">
+          <p className="text-base text-neutral-600 max-w-[34ch] sm:pt-3">
             Good leaders keep learning. Don&apos;t let this be where you stop.
           </p>
           <div className="w-full max-w-[360px]">

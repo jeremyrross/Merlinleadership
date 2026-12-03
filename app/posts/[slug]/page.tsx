@@ -165,7 +165,7 @@ export default async function PostPage({
             I&apos;m learning.
           </p>
           <Button href="/#subscribe" variant="primary" size="lg">
-            Subscribe
+            Keep growing
           </Button>
         </div>
       </article>

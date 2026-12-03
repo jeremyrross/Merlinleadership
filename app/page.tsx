@@ -207,10 +207,12 @@ export default async function Home() {
               Subscribe
             </div>
             <h2 className="font-serif italic font-medium text-[clamp(1.5rem,3vw,2.2rem)] leading-[1.2] text-balance">
-              New essays, straight to your inbox
+              What creates the world&apos;s best leaders?
             </h2>
             <p className="mt-4 text-base text-neutral-300 max-w-[46ch]">
-              Subscribe on Substack and get each essay as I write it.
+              Sign up for my new essays and posts, plus leadership insights and
+              practical tips, cutting-edge research, and what I&apos;m learning along
+              the way.
             </p>
           </div>
           <div className="rounded-lg bg-white p-6 text-neutral-900">

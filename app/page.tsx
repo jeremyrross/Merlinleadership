@@ -168,13 +168,13 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 3. More essays */}
+      {/* 3. More writing */}
       {recent.length > 0 && (
         <section className="mx-auto max-w-[1120px] px-5 sm:px-8 md:px-12 pt-0 pb-[clamp(48px,7vw,88px)]">
           <div className="flex items-baseline justify-between gap-6 mb-2">
-            <h2 className="text-2xl font-bold font-sans">More essays</h2>
+            <h2 className="text-2xl font-bold font-sans">More writing</h2>
             <Link href="/posts" className="text-sm font-medium text-teal-700 hover:text-teal-800">
-              All essays →
+              All writing →
             </Link>
           </div>
           <div>

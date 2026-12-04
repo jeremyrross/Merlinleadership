@@ -16,7 +16,7 @@ export const site = {
   substackUrl: "https://merlinleadership.substack.com",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Essays", href: "/posts" },
+    { label: "Writing", href: "/posts" },
     { label: "About", href: "/about" },
   ],
 } as const;

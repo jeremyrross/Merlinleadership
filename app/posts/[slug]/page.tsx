@@ -100,7 +100,7 @@ export default async function PostPage({
       />
 
       <Link href="/posts" className="text-sm font-medium text-teal-700 hover:text-teal-800">
-        ← All essays
+        ← All writing
       </Link>
 
       <article className="mt-9">

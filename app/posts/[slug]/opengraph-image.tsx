@@ -26,6 +26,25 @@ async function loadGoogleFont(family: string, text: string) {
   }
 }
 
+// Reads the logo from disk, falling back to the live site, and returns null
+// if both fail so the card still renders (without the logo) instead of a 500.
+async function loadLogo(): Promise<string | null> {
+  const file = "logos/merlin-mark-transparent.png";
+  try {
+    const buf = await readFile(join(process.cwd(), "public", file));
+    return `data:image/png;base64,${buf.toString("base64")}`;
+  } catch {
+    try {
+      const res = await fetch(`${site.url}/${file}`);
+      if (!res.ok) return null;
+      const buf = Buffer.from(await res.arrayBuffer());
+      return `data:image/png;base64,${buf.toString("base64")}`;
+    } catch {
+      return null;
+    }
+  }
+}
+
 export default async function Image({
   params,
 }: {
@@ -37,10 +56,7 @@ export default async function Image({
   const tag = (post?.frontmatter.tags ?? [])[0];
   const label = tag ? `Writing  ·  ${tag}` : "Writing";
 
-  const logo = await readFile(
-    join(process.cwd(), "public/logos/merlin-mark-transparent.png")
-  );
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+  const logoSrc = await loadLogo();
 
   const lora = await loadGoogleFont("Lora:ital,wght@1,500", title);
   const figtree = await loadGoogleFont(
@@ -123,8 +139,10 @@ export default async function Image({
             <span>By Jeremy Ross</span>
             <span style={{ color: "#08677b", fontWeight: 600 }}>merlinleadership.com</span>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} width={300} height={111} alt="" />
+          {logoSrc && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logoSrc} width={300} height={111} alt="" />
+          )}
         </div>
       </div>
     ),

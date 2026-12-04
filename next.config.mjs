@@ -18,6 +18,11 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
+  // The post share image reads the logo from public/ at request time, so make
+  // sure Vercel bundles it with that route's function.
+  outputFileTracingIncludes: {
+    "/posts/[slug]/opengraph-image": ["./public/logos/**"],
+  },
   poweredByHeader: false,
   // Writing-first version: the /talk page is parked on the sales-funnel branch.
   async redirects() {

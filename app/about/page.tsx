@@ -28,9 +28,9 @@ export default function AboutPage() {
               Jeremy Ross
             </h1>
             <p className="mt-6 text-lg text-balance">
-              I&apos;ve spent over twenty years developing leaders and the teams
-              around them, including more than a decade inside respected
-              global and Canadian brands.
+              I have spent over twenty years in leadership roles, and over a
+              decade developing leaders and leadership teams, including inside
+              respected global and Canadian brands.
             </p>
             <p className="mt-5 text-base text-neutral-600 text-balance">
               That&apos;s where I learned how organizations actually run, where they get

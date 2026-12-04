@@ -154,9 +154,9 @@ export default async function Home() {
           </div>
           <p className="text-lg max-w-[56ch] text-balance">
             I&apos;m <strong className="font-semibold">Jeremy Ross</strong>,
-            and I&apos;ve spent over twenty years developing leaders and the
-            teams around them, including more than a decade inside respected
-            global and Canadian brands.
+            and I have spent over twenty years in leadership roles, and over
+            a decade developing leaders and leadership teams, including inside
+            respected global and Canadian brands.
           </p>
           <p className="text-lg max-w-[56ch] text-balance mt-4">
             I write because I believe the world needs better leaders. It&apos;s

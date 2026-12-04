@@ -14,7 +14,7 @@ export const authors: Record<string, Author> = {
   merlin: {
     name: "Jeremy Ross",
     title: "Merlin Leadership",
-    bio: "Over twenty years leading teams and developing the leaders around them. I write about what that work has taught me.",
+    bio: "Over twenty years in leadership roles, and over a decade developing leaders and leadership teams. I write about what that work has taught me.",
     image: portrait,
   },
 };

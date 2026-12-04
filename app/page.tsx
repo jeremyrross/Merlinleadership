@@ -68,14 +68,14 @@ export default async function Home() {
           <div className="flex items-center gap-3 mb-6">
             <span className="w-[26px] h-px bg-orange-500 block" aria-hidden />
             <span className="text-xs tracking-[0.2em] uppercase text-orange-300">
-              Essays on leadership
+              Writing on leadership
             </span>
           </div>
           <h1 className="font-serif italic font-medium text-[clamp(2.1rem,5.4vw,3.8rem)] leading-[1.06] tracking-[-0.015em] max-w-[20ch] text-balance">
             Leadership is a practice, not a title.
           </h1>
           <p className="mt-6 text-[clamp(1rem,1.6vw,1.2rem)] text-neutral-300 max-w-[52ch]">
-            The world needs better leaders. These essays are my perspective on
+            The world needs better leaders. This writing is my perspective on
             how we get there: how to see leadership more clearly, and how to
             practice it better.
           </p>

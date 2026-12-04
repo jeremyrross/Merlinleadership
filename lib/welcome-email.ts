@@ -63,7 +63,7 @@ export function buildWelcomeEmail({
                 <td style="padding:0 0 22px 0;">
                   <a href="${baseUrl}${a.path}" style="font-family:${SERIF};font-style:italic;font-size:20px;line-height:1.3;color:#1a1a19;text-decoration:none;">${esc(a.title)}</a>
                   <div style="font-family:${SANS};font-size:15px;line-height:1.55;color:#5b5b5a;padding-top:6px;">${esc(a.excerpt)}</div>
-                  <a href="${baseUrl}${a.path}" style="font-family:${SANS};font-size:14px;font-weight:600;color:#08677b;text-decoration:none;">Read the essay &rarr;</a>
+                  <a href="${baseUrl}${a.path}" style="font-family:${SANS};font-size:14px;font-weight:600;color:#08677b;text-decoration:none;">Read the post &rarr;</a>
                 </td>
               </tr>`
     )

@@ -78,7 +78,7 @@ export default function Privacy() {
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Substack</strong> handles
-              signups and sends new essays by email.
+              signups and sends new writing by email.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Resend</strong> sent

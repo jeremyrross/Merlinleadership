@@ -1,10 +1,30 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { getPost } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export const alt = site.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// Loads just the glyphs we need from Google Fonts so the card uses the same
+// Lora italic as the site. Falls back to the system serif if the fetch fails.
+async function loadGoogleFont(family: string, text: string) {
+  try {
+    const css = await (
+      await fetch(
+        `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`
+      )
+    ).text();
+    const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
+    if (!url) return null;
+    const res = await fetch(url);
+    return res.ok ? await res.arrayBuffer() : null;
+  } catch {
+    return null;
+  }
+}
 
 export default async function Image({
   params,
@@ -14,7 +34,30 @@ export default async function Image({
   const { slug } = await params;
   const post = await getPost(slug);
   const title = post?.frontmatter.title ?? site.name;
-  const tags = post?.frontmatter.tags ?? [];
+  const tag = (post?.frontmatter.tags ?? [])[0];
+  const label = tag ? `Writing  ·  ${tag}` : "Writing";
+
+  const logo = await readFile(
+    join(process.cwd(), "public/logos/merlin-mark-transparent.png")
+  );
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+
+  const lora = await loadGoogleFont("Lora:ital,wght@1,500", title);
+  const figtree = await loadGoogleFont(
+    "Figtree:wght@600",
+    `${label.toUpperCase()}By Jeremy Rossmerlinleadership.com`
+  );
+
+  const fonts = [
+    ...(lora
+      ? [{ name: "Lora", data: lora, style: "italic" as const, weight: 500 as const }]
+      : []),
+    ...(figtree
+      ? [{ name: "Figtree", data: figtree, style: "normal" as const, weight: 600 as const }]
+      : []),
+  ];
+
+  const titleSize = title.length > 70 ? 66 : title.length > 45 ? 76 : 84;
 
   return new ImageResponse(
     (
@@ -25,34 +68,37 @@ export default async function Image({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0e0e0d",
-          padding: "72px 80px",
-          fontFamily: "Georgia, serif",
+          background: "#f7f7f6",
+          padding: "72px 88px",
+          fontFamily: "Figtree, Helvetica, Arial, sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ width: 26, height: 2, background: "#ff914d", display: "flex" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div style={{ display: "flex", width: 36, height: 3, background: "#ff914d" }} />
           <div
             style={{
-              color: "#ffab6e",
-              fontSize: 20,
+              display: "flex",
+              fontSize: 22,
               letterSpacing: 4,
               textTransform: "uppercase",
-              fontFamily: "Helvetica, Arial, sans-serif",
+              color: "#08677b",
+              fontWeight: 600,
             }}
           >
-            {site.name}
+            {label}
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            fontSize: title.length > 70 ? 54 : 64,
+            fontFamily: "Lora, Georgia, serif",
             fontStyle: "italic",
-            color: "#ffffff",
-            lineHeight: 1.15,
             fontWeight: 500,
+            fontSize: titleSize,
+            lineHeight: 1.1,
+            color: "#1a1a19",
+            maxWidth: 980,
           }}
         >
           {title}
@@ -61,18 +107,27 @@ export default async function Image({
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: 16,
-            color: "rgba(255,255,255,0.5)",
-            fontSize: 22,
-            fontFamily: "Helvetica, Arial, sans-serif",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
           }}
         >
-          <span style={{ display: "flex", width: 32, height: 3, background: "#0097b2" }} />
-          {tags.length > 0 ? tags.slice(0, 3).join("  ·  ") : site.tagline}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 24,
+              color: "#444443",
+              lineHeight: 1.5,
+            }}
+          >
+            <span>By Jeremy Ross</span>
+            <span style={{ color: "#08677b", fontWeight: 600 }}>merlinleadership.com</span>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoSrc} width={300} height={111} alt="" />
         </div>
       </div>
     ),
-    size
+    { ...size, fonts }
   );
 }

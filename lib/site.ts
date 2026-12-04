@@ -1,9 +1,9 @@
 export const site = {
   name: "Merlin Leadership",
   shortName: "Merlin",
-  tagline: "Essays on leadership",
+  tagline: "Writing on leadership",
   description:
-    "Essays from Jeremy Ross on how to see leadership more clearly and practice it better, drawn from twenty years of leading teams and developing leaders.",
+    "Writing from Jeremy Ross on how to see leadership more clearly and practice it better, drawn from twenty years of leading teams and developing leaders.",
   // Override in production via NEXT_PUBLIC_SITE_URL (no trailing slash).
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://merlinleadership.com").replace(/\/$/, ""),
   email: "begin@merlinleadership.com",

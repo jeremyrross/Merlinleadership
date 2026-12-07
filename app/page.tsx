@@ -207,7 +207,7 @@ export default async function Home() {
               Subscribe
             </div>
             <h2 className="font-serif italic font-medium text-[clamp(1.5rem,3vw,2.2rem)] leading-[1.2] text-balance">
-              What creates the world&apos;s best leaders?
+              Lead a little better each week
             </h2>
             <p className="mt-4 text-base text-neutral-300 max-w-[46ch]">
               Sign up for my new posts, plus leadership insights and

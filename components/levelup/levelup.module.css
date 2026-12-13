@@ -1,0 +1,86 @@
+.stage {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(0, 151, 178, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(255, 145, 77, 0.10), transparent 60%),
+    #fbfbfa;
+}
+
+.enterForward {
+  animation: inFwd 420ms cubic-bezier(.2, .7, .2, 1) both;
+}
+.enterBack {
+  animation: inBack 420ms cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes inFwd {
+  from { opacity: 0; transform: translateY(18px); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes inBack {
+  from { opacity: 0; transform: translateY(-18px); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.stagger > * {
+  animation: inFwd 480ms cubic-bezier(.2, .7, .2, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 40ms; }
+.stagger > *:nth-child(2) { animation-delay: 90ms; }
+.stagger > *:nth-child(3) { animation-delay: 140ms; }
+.stagger > *:nth-child(4) { animation-delay: 190ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 290ms; }
+.stagger > *:nth-child(7) { animation-delay: 340ms; }
+
+.picked {
+  animation: pick 300ms cubic-bezier(.2, .7, .2, 1);
+}
+@keyframes pick {
+  0% { transform: scale(1); }
+  40% { transform: scale(.985); }
+  100% { transform: scale(1); }
+}
+
+.locked {
+  filter: blur(3.5px);
+  user-select: none;
+}
+
+.unlock {
+  animation: unlock 700ms cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes unlock {
+  0% { opacity: 0; transform: translateY(14px) scale(.96); filter: blur(4px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .7) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shine 1400ms ease 500ms 1 both;
+}
+@keyframes shine {
+  to { transform: translateX(100%); }
+}
+
+.ring {
+  transition: stroke-dashoffset 1600ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.bar {
+  transition: width 1200ms cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enterForward, .enterBack, .stagger > *, .picked, .unlock, .shine::after {
+    animation: none !important;
+  }
+  .ring, .bar { transition: none !important; }
+}

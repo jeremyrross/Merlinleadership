@@ -6,10 +6,9 @@ import { answerLabel, scoreResults, type Answer } from "@/components/levelup/sco
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Every /levelup submission is recorded in Formspree. Set LEVELUP_FORMSPREE_ID
-// to a dedicated form to keep these apart; until then they go to the site's
-// existing signup form, tagged form = "levelup".
-const formspreeId = () => process.env.LEVELUP_FORMSPREE_ID?.trim() || "xqegdyle";
+// Every /levelup submission is recorded in the "Merlin MVP" Formspree form.
+// LEVELUP_FORMSPREE_ID can point it elsewhere without a code change.
+const formspreeId = () => process.env.LEVELUP_FORMSPREE_ID?.trim() || "xqpbbbzg";
 
 const str = (v: unknown, max: number) => (typeof v === "string" && v.length <= max ? v.trim() : null);
 

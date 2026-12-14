@@ -5,10 +5,11 @@ import { isLandingSource, landingSources } from "@/lib/smoke-test";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Sign-ups from the two smoke-test landing pages go to their own Formspree
-// form ("Merlin MVP"), tagged with the page they came from. Paste that form's
-// ID into MVP_FORMSPREE_ID in Vercel. Until it is set, nothing is saved or
-// sent anywhere: the visitor still sees the next step, and the reply says so.
-const formspreeId = () => process.env.MVP_FORMSPREE_ID?.trim() || "";
+// form ("Merlin MVP"), tagged with the page they came from. To swap forms,
+// change MVP_FORM_ID here or set MVP_FORMSPREE_ID in Vercel. If both are
+// empty, nothing is saved: the visitor still sees the next step.
+const MVP_FORM_ID = "xqpbbbzg";
+const formspreeId = () => process.env.MVP_FORMSPREE_ID?.trim() || MVP_FORM_ID;
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 

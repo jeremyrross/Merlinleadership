@@ -1,0 +1,68 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import s from "@/components/levelup/levelup.module.css";
+import { landingSources, type LandingSource } from "@/lib/smoke-test";
+
+// A single, calm screen in the same style as the /levelup check's opening.
+// No form: people start the check straight away and only give an email at
+// the end, if they want the full report.
+export type StartContent = {
+  source: LandingSource;
+  pill: string;
+  headline: ReactNode;
+  sub: string;
+  gets: { title: string; line: string }[];
+};
+
+export default function StartPage({ c }: { c: StartContent }) {
+  const href = `/levelup?from=${landingSources[c.source].id}`;
+  return (
+    <main className={`${s.stage} min-h-[calc(100vh-82px)]`}>
+      <div className={`mx-auto max-w-[760px] px-5 sm:px-8 py-12 sm:py-20 ${s.stagger}`}>
+        <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[.12em] text-teal-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden />
+          {c.pill}
+        </p>
+        <h1 className="mt-5 text-[34px] sm:text-[50px] font-bold leading-[1.06] tracking-[-0.025em] text-neutral-900 text-balance">
+          {c.headline}
+        </h1>
+        <p className="mt-5 max-w-[580px] text-lg leading-relaxed text-neutral-600">{c.sub}</p>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
+          <span>⏱ About 6 minutes</span>
+          <span>12 questions</span>
+          <span>Free</span>
+        </div>
+
+        <div className="mt-10">
+          <p className="text-[13px] font-semibold text-neutral-700">When you finish, you get:</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {c.gets.map((g) => (
+              <div key={g.title} className="rounded-lg border border-neutral-200 bg-white/90 p-4 shadow-sm">
+                <p className="text-[15px] font-semibold leading-snug text-neutral-900">{g.title}</p>
+                <p className="mt-2 text-[13px] leading-snug text-neutral-500">{g.line}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <Link
+            href={href}
+            className="group inline-flex items-center gap-2 rounded-md bg-orange-500 px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-base hover:bg-orange-600 hover:shadow-lg active:scale-[.98]"
+          >
+            Start the check
+            <span className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden>
+              →
+            </span>
+          </Link>
+        </div>
+        <p className="mt-5 text-[13px] text-neutral-500">
+          No sign-up to start. You only add your email at the end, if you want the full report.
+        </p>
+        <p className="mt-10 border-t border-neutral-200 pt-5 text-[13px] text-neutral-400">
+          Made by Jeremy Ross of Merlin Leadership, after over twenty years in leadership roles.
+        </p>
+      </div>
+    </main>
+  );
+}

@@ -30,16 +30,21 @@ export default function StartPage({ c }: { c: StartContent }) {
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
           <span>⏱ About 6 minutes</span>
           <span>12 questions</span>
-          <span>Free</span>
+          <span>Your score right away</span>
         </div>
 
         <div className="mt-10">
-          <p className="text-[13px] font-semibold text-neutral-700">When you finish, you get:</p>
+          <p className="text-[13px] font-semibold text-neutral-700">Finish the check to unlock:</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {c.gets.map((g) => (
               <div key={g.title} className="rounded-lg border border-neutral-200 bg-white/90 p-4 shadow-sm">
-                <p className="text-[15px] font-semibold leading-snug text-neutral-900">{g.title}</p>
-                <p className="mt-2 text-[13px] leading-snug text-neutral-500">{g.line}</p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-[15px] font-semibold leading-snug text-neutral-900">{g.title}</p>
+                  <LockIcon />
+                </div>
+                <p className={`mt-2 text-[13px] leading-snug text-neutral-500 ${s.locked}`} aria-hidden>
+                  {g.line}
+                </p>
               </div>
             ))}
           </div>
@@ -64,5 +69,14 @@ export default function StartPage({ c }: { c: StartContent }) {
         </p>
       </div>
     </main>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden className="shrink-0">
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="#a3a3a1" strokeWidth="1.8" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="#a3a3a1" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
   );
 }

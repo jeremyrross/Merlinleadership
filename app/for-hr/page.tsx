@@ -21,16 +21,16 @@ const content: StartContent = {
   sub: "Most managers were promoted for being great at the work, not for leading people. This short check shows where your managers need the most help, and what to do first.",
   gets: [
     {
-      title: "Your score, right away",
-      line: "How well your managers are set up to succeed, on one simple scale.",
+      title: "Getting Ready to Level Up",
+      line: "A six-month workbook you hand to your next leaders before they're promoted.",
+    },
+    {
+      title: "Five skills, one at a time",
+      line: "Communicating, listening, feedback, delegating and learning how to learn.",
     },
     {
       title: "Where to start",
-      line: "The one area holding your managers back the most, with first steps.",
-    },
-    {
-      title: "Getting Ready to Level Up",
-      line: "A six-month workbook you hand to your next leaders before they're promoted.",
+      line: "The one area holding your managers back the most, with first steps to fix it.",
     },
   ],
 };

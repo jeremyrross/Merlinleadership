@@ -1,0 +1,150 @@
+import { site } from "@/lib/site";
+import { emailLogoAttachment } from "@/lib/email-logo";
+import type { LevelupResults } from "@/components/levelup/scoring";
+
+const SERIF = "Georgia, 'Times New Roman', serif";
+const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+
+function esc(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Set LEVELUP_WORKBOOK_URL once the workbook PDF is hosted somewhere public.
+// Until then the email holds the report only and says the workbook follows.
+const workbookUrl = () => process.env.LEVELUP_WORKBOOK_URL?.trim() || "";
+
+export type LevelupReport = {
+  name: string;
+  email: string;
+  pain: string;
+  reflection: string;
+  results: LevelupResults;
+};
+
+export function buildLevelupReportEmail(r: LevelupReport): { subject: string; html: string; text: string } {
+  const { score, band, perLeak, biggest, notSure } = r.results;
+  const first = r.name.trim().split(" ")[0] || "";
+  const workbook = workbookUrl();
+  const subject = `Your leadership stickiness score: ${score}`;
+  const p = (body: string) =>
+    `<p style="margin:0 0 14px 0;font-family:${SANS};font-size:16px;line-height:1.6;color:#2c2c2b;">${body}</p>`;
+  const label = (t: string) =>
+    `<div style="margin:28px 0 10px 0;font-family:${SANS};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#08677b;">${t}</div>`;
+  const quote = (t: string) =>
+    `<div style="margin:0 0 14px 0;padding:14px 18px;background:#f7f7f6;border-radius:10px;font-family:${SERIF};font-style:italic;font-size:16px;line-height:1.6;color:#2c2c2b;white-space:pre-wrap;">${esc(t.trim())}</div>`;
+
+  const rows = perLeak
+    .map(({ leak, value, max }) => {
+      const pct = Math.round((value / max) * 100);
+      const weak = leak.id === biggest.leak.id;
+      return `<tr>
+        <td style="padding:8px 0;font-family:${SANS};font-size:15px;color:#1a1a19;${weak ? "font-weight:600;" : ""}">${esc(leak.name)}${weak ? " &middot; biggest leak" : ""}</td>
+        <td style="padding:8px 0 8px 12px;font-family:${SANS};font-size:15px;color:#1a1a19;text-align:right;white-space:nowrap;">${value} of ${max}</td>
+      </tr>
+      <tr><td colspan="2" style="padding:0 0 6px 0;">
+        <div style="height:6px;background:#ececeb;border-radius:3px;"><div style="height:6px;width:${pct}%;background:${weak ? "#ff914d" : "#08677b"};border-radius:3px;"></div></div>
+      </td></tr>`;
+    })
+    .join("");
+
+  const steps = biggest.leak.steps
+    .map((s, i) => `<tr><td style="padding:6px 10px 6px 0;vertical-align:top;font-family:${SANS};font-size:15px;color:#ff914d;font-weight:600;">${i + 1}.</td><td style="padding:6px 0;font-family:${SANS};font-size:15px;line-height:1.55;color:#2c2c2b;">${esc(s)}</td></tr>`)
+    .join("");
+
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background-color:#f7f7f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7f7f6;"><tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;background-color:#ffffff;border:1px solid #dcdcda;border-radius:14px;overflow:hidden;">
+  <tr><td style="background-color:#0e0e0d;padding:24px 36px;"><span style="font-family:${SERIF};font-style:italic;font-size:20px;color:#ffffff;">${esc(site.name)}</span></td></tr>
+  <tr><td style="padding:36px;">
+    <h1 style="margin:0 0 18px 0;font-family:${SERIF};font-style:italic;font-weight:500;font-size:26px;color:#1a1a19;">${first ? `${esc(first)}, here's your full report.` : "Here's your full report."}</h1>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 18px 0;"><tr>
+      <td style="width:96px;vertical-align:top;"><div style="font-family:${SERIF};font-size:48px;line-height:1;color:#08677b;">${score}</div><div style="font-family:${SANS};font-size:12px;color:#737373;">out of 100</div></td>
+      <td style="vertical-align:top;"><div style="font-family:${SANS};font-size:18px;font-weight:600;color:#1a1a19;">${esc(band.name)}</div><div style="margin-top:6px;font-family:${SANS};font-size:15px;line-height:1.55;color:#2c2c2b;">${esc(band.meaning)}</div></td>
+    </tr></table>
+    ${notSure ? p(`You answered "Not sure" ${notSure === 1 ? "once" : `${notSure} times`}. Those count low on purpose: if nobody can tell whether something is happening, nobody is checking.`) : ""}
+    ${r.pain.trim() ? label("What you said at the start") + quote(r.pain) : ""}
+    ${label("Your six leaks")}
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${rows}</table>
+    ${label(`Your biggest leak: ${esc(biggest.leak.name)}`)}
+    ${p(esc(biggest.leak.short))}
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${steps}</table>
+    ${r.reflection.trim() ? label("What you'd change first") + quote(r.reflection) : ""}
+    ${label("A good next step")}
+    ${p(esc(band.next))}
+    ${
+      workbook
+        ? p(`Your copy of <a href="${esc(workbook)}" style="color:#08677b;">Getting Ready to Level Up</a> is ready. Hand it to someone you're getting ready for their next role.`)
+        : p("Your copy of Getting Ready to Level Up, the six-month workbook for your next leaders, follows in a separate email.")
+    }
+    ${p(`If you'd like to talk any of this through, just reply. It comes straight to me.`)}
+    <p style="margin:24px 0 0 0;font-family:${SERIF};font-style:italic;font-size:18px;color:#1a1a19;">Jeremy</p>
+  </td></tr>
+  <tr><td style="padding:0 36px 28px 36px;">
+    <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:#737373;">You're getting this because you asked for your results at <a href="${site.url}/levelup" style="color:#737373;">${esc(site.url.replace(/^https?:\/\//, ""))}/levelup</a>.${process.env.MAILING_ADDRESS ? `<br>${esc(process.env.MAILING_ADDRESS)}` : ""}</p>
+  </td></tr>
+</table></td></tr></table>
+</body></html>`;
+
+  const text = [
+    first ? `${first}, here's your full report.` : "Here's your full report.",
+    "",
+    `Your score: ${score} out of 100 (${band.name})`,
+    band.meaning,
+    ...(r.pain.trim() ? ["", "What you said at the start:", r.pain.trim()] : []),
+    "",
+    "Your six leaks:",
+    ...perLeak.map(({ leak, value, max }) => `- ${leak.name}: ${value} of ${max}${leak.id === biggest.leak.id ? " (biggest leak)" : ""}`),
+    "",
+    `Your biggest leak: ${biggest.leak.name}`,
+    biggest.leak.short,
+    ...biggest.leak.steps.map((s, i) => `${i + 1}. ${s}`),
+    ...(r.reflection.trim() ? ["", "What you'd change first:", r.reflection.trim()] : []),
+    "",
+    `A good next step: ${band.next}`,
+    "",
+    workbook
+      ? `Your copy of Getting Ready to Level Up: ${workbook}`
+      : "Your copy of Getting Ready to Level Up follows in a separate email.",
+    "",
+    "If you'd like to talk any of this through, just reply. It comes straight to me.",
+    "",
+    "Jeremy",
+    "",
+    `You're getting this because you asked for your results at ${site.url}/levelup.`,
+    ...(process.env.MAILING_ADDRESS ? [process.env.MAILING_ADDRESS] : []),
+  ].join("\n");
+
+  return { subject, html, text };
+}
+
+export async function sendLevelupReport(r: LevelupReport): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.warn("[levelup-email] RESEND_API_KEY not set; skipping report email");
+    return;
+  }
+  const { subject, html, text } = buildLevelupReportEmail(r);
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: `Jeremy Ross <${site.email}>`,
+      to: [r.email],
+      reply_to: site.email,
+      subject,
+      html,
+      text,
+      attachments: [emailLogoAttachment],
+      headers: { "List-Unsubscribe": `<mailto:${site.email}?subject=Unsubscribe>` },
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  }
+}

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import s from "./levelup.module.css";
 import {
-  NOT_SURE,
   bandFor,
   budgetOptions,
   leaks,
@@ -37,8 +36,8 @@ const SCREENS: Screen[] = [
   { kind: "results" },
 ];
 
-// 5 = "Not sure"
-type Answer = 0 | 1 | 2 | 3 | 4 | 5;
+import { scoreResults, type Answer } from "./scoring";
+import { useTurnstile } from "@/lib/useTurnstile";
 
 type State = {
   step: number;
@@ -64,7 +63,6 @@ const STORAGE_KEY = "merlin-levelup-v1";
 const MIN_WORDS = 5;
 
 const wordCount = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
-const scoreOf = (a: Answer | null) => (a === null ? 0 : a === 5 ? NOT_SURE.score : a);
 
 export default function Diagnostic() {
   const [state, setState] = useState<State>(EMPTY);
@@ -180,18 +178,7 @@ export default function Diagnostic() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const results = useMemo(() => {
-    const total = state.answers.reduce<number>((sum, a) => sum + scoreOf(a), 0);
-    const score = Math.round((total / (questions.length * 4)) * 100);
-    const perLeak = leaks.map((leak) => {
-      const qs = questions.map((q, i) => ({ q, i })).filter((x) => x.q.leak === leak.id);
-      const value = qs.reduce((sum, x) => sum + scoreOf(state.answers[x.i]), 0);
-      return { leak, value, max: qs.length * 4 };
-    });
-    const biggest = [...perLeak].sort((a, b) => a.value - b.value || a.leak.id - b.leak.id)[0];
-    const notSure = state.answers.filter((a) => a === 5).length;
-    return { score, perLeak, biggest, notSure, band: bandFor(score) };
-  }, [state.answers]);
+  const results = useMemo(() => scoreResults(state.answers), [state.answers]);
 
   const enterClass = dir === "fwd" ? s.enterForward : s.enterBack;
   const showChrome = screen.kind !== "intro" && screen.kind !== "results";
@@ -348,6 +335,14 @@ export default function Diagnostic() {
               results={results}
               pain={state.pain}
               reflection={state.reflection}
+              answersData={{
+                pain: state.pain,
+                setup: state.setup,
+                answers: state.answers,
+                reflection: state.reflection,
+                tried: state.tried,
+                budget: state.budget,
+              }}
               onRestart={restart}
             />
           )}
@@ -718,6 +713,15 @@ function Unlock({ onNext }: { onNext: () => void }) {
 
 /* ------------------------------------------------------------------------ */
 
+type AnswersData = {
+  pain: string;
+  setup: Record<string, string>;
+  answers: (Answer | null)[];
+  reflection: string;
+  tried: string[];
+  budget: string;
+};
+
 type ResultsData = {
   score: number;
   perLeak: { leak: (typeof leaks)[number]; value: number; max: number }[];
@@ -730,11 +734,13 @@ function Results({
   results,
   pain,
   reflection,
+  answersData,
   onRestart,
 }: {
   results: ResultsData;
   pain: string;
   reflection: string;
+  answersData: AnswersData;
   onRestart: () => void;
 }) {
   const { score, band, biggest, perLeak, notSure } = results;
@@ -873,7 +879,7 @@ function Results({
         </div>
       </section>
 
-      <EmailStep band={band} />
+      <EmailStep band={band} answersData={answersData} />
 
       <div className="mt-10 flex justify-center">
         <button type="button" onClick={onRestart} className="text-[13px] text-neutral-400 underline underline-offset-2 hover:text-neutral-700">
@@ -895,7 +901,7 @@ function WordsCard({ label, text }: { label: string; text: string }) {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function EmailStep({ band }: { band: ReturnType<typeof bandFor> }) {
+function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; answersData: AnswersData }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [org, setOrg] = useState("");
@@ -903,6 +909,9 @@ function EmailStep({ band }: { band: ReturnType<typeof bandFor> }) {
   const [notes, setNotes] = useState(false);
   const [touched, setTouched] = useState(false);
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const { containerRef, getToken } = useTurnstile();
 
   const valid = name.trim().length > 0 && EMAIL.test(email.trim());
 
@@ -912,10 +921,8 @@ function EmailStep({ band }: { band: ReturnType<typeof bandFor> }) {
         <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-teal-700">You're all set</p>
         <h3 className="mt-2 text-[24px] font-bold text-neutral-900">Thanks, {name.trim()}.</h3>
         <p className="mt-2 text-neutral-700">
-          Your full report and the Getting Ready to Level Up workbook are on their way to {email.trim()}.
-        </p>
-        <p className="mt-4 rounded-md border border-dashed border-teal-300 bg-white/70 px-4 py-3 text-[13px] text-teal-900">
-          Preview build: email delivery isn't switched on yet, so nothing was sent or saved.
+          Your full report is on its way to {email.trim()}. If it isn't there in a few minutes, check your spam
+          folder.
         </p>
       </section>
     );
@@ -934,11 +941,34 @@ function EmailStep({ band }: { band: ReturnType<typeof bandFor> }) {
 
       <form
         className="mt-6 grid gap-4"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
           setTouched(true);
-          // Placeholder: no data leaves the browser until delivery is wired up.
-          if (valid) setDone(true);
+          if (!valid || sending) return;
+          setSending(true);
+          setError("");
+          try {
+            const token = await getToken();
+            const res = await fetch("/api/levelup", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name: name.trim(),
+                email: email.trim(),
+                org: org.trim(),
+                wantsCall: call,
+                wantsNotes: notes,
+                token,
+                ...answersData,
+              }),
+            });
+            if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+            setDone(true);
+          } catch {
+            setError("Something went wrong sending your report. Please try again in a moment.");
+          } finally {
+            setSending(false);
+          }
         }}
         noValidate
       >
@@ -955,18 +985,25 @@ function EmailStep({ band }: { band: ReturnType<typeof bandFor> }) {
           Send me Merlin's leadership notes by email.
         </Check>
 
+        <div ref={containerRef} />
         <button
           type="submit"
-          className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-orange-500 px-6 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-base hover:bg-orange-600 hover:shadow-lg active:scale-[.98]"
+          disabled={sending}
+          className="mt-2 disabled:cursor-wait disabled:opacity-70 inline-flex items-center justify-center gap-2 rounded-md bg-orange-500 px-6 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-base hover:bg-orange-600 hover:shadow-lg active:scale-[.98]"
         >
-          Send my workbook and report <span aria-hidden>→</span>
+          {sending ? "Sending…" : <>Send my workbook and report <span aria-hidden>→</span></>}
         </button>
         <p className="text-[12px] leading-relaxed text-neutral-400">
           We'll only email you your report unless you tick a box above. Your written answers may be used, without
           your name, to improve Merlin. Suggested next step for your score: {band.next}
         </p>
+        {error && (
+          <p role="alert" className="text-[13px] text-orange-700">
+            {error}
+          </p>
+        )}
         <p className="rounded-md border border-dashed border-neutral-300 px-3 py-2 text-[12px] text-neutral-500">
-          Preview build: email delivery isn't switched on yet, so nothing is sent or saved.
+          Preview build: this sends a real email and saves to Formspree. The workbook PDF isn't attached yet.
         </p>
       </form>
     </section>

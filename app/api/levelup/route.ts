@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { clientIp, hashKey, withinLimit } from "@/lib/rate-limit";
 import { sendLevelupReport } from "@/lib/levelup-email";
 import { budgetOptions, questions, setupQuestions, triedOptions } from "@/components/levelup/data";
+import { isLandingSource, landingSources } from "@/lib/smoke-test";
 import { answerLabel, scoreResults, type Answer } from "@/components/levelup/scoring";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -85,6 +86,7 @@ export async function POST(req: NextRequest) {
   const record: Record<string, string | number> = {
     _subject: `Level Up check: ${name}${org ? ` (${org})` : ""}, score ${results.score}`,
     form: "levelup",
+    "Came from": isLandingSource(body.source) ? landingSources[body.source].label : "Direct to /levelup",
     name,
     email,
     organization: org || "",

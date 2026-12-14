@@ -39,6 +39,11 @@ export default function Privacy() {
             your answers, your score and anything you write in the open questions.
           </p>
           <p className="mt-3">
+            <strong className="text-neutral-900 font-medium">If you sign up on one of our landing pages</strong>{" "}
+            to start the check, we collect your first name, email address, which page you signed up on and
+            the site that sent you there.
+          </p>
+          <p className="mt-3">
             <strong className="text-neutral-900 font-medium">When you visit</strong> the
             site, we collect anonymous traffic statistics, such as which pages
             are viewed, your country, and your browser type. These statistics do not use
@@ -83,8 +88,8 @@ export default function Privacy() {
           <ul className="mt-3 space-y-2 list-disc pl-5">
             <li>
               <strong className="text-neutral-900 font-medium">Formspree</strong> stores
-              signups made before we moved to Substack, and Level Up check
-              answers.
+              signups made before we moved to Substack, Level Up check
+              answers and landing page sign-ups.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Substack</strong> handles

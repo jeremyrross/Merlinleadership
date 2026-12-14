@@ -38,6 +38,7 @@ const SCREENS: Screen[] = [
 
 import { scoreResults, type Answer } from "./scoring";
 import { useTurnstile } from "@/lib/useTurnstile";
+import { isLandingSource, SIGNUP_KEY, SOURCE_KEY } from "@/lib/smoke-test";
 
 type State = {
   step: number;
@@ -71,6 +72,17 @@ export default function Diagnostic() {
   const [resumed, setResumed] = useState(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+
+  // Remember which landing page sent them here, so the finished check can be
+  // compared by page. Only the two known pages are kept.
+  useEffect(() => {
+    try {
+      const from = new URLSearchParams(window.location.search).get("from");
+      if (isLandingSource(from)) window.localStorage.setItem(SOURCE_KEY, from);
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   // Restore progress from this browser, if any.
   useEffect(() => {
@@ -913,6 +925,17 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
   const [error, setError] = useState("");
   const { containerRef, getToken } = useTurnstile();
 
+  // Fill in what they already gave on a landing page.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(SIGNUP_KEY) || "null");
+      if (saved && typeof saved.name === "string") setName((n) => n || saved.name);
+      if (saved && typeof saved.email === "string") setEmail((e) => e || saved.email);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
   const valid = name.trim().length > 0 && EMAIL.test(email.trim());
 
   if (done) {
@@ -958,6 +981,13 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
                 org: org.trim(),
                 wantsCall: call,
                 wantsNotes: notes,
+                source: (() => {
+                  try {
+                    return window.localStorage.getItem(SOURCE_KEY) ?? "";
+                  } catch {
+                    return "";
+                  }
+                })(),
                 token,
                 ...answersData,
               }),

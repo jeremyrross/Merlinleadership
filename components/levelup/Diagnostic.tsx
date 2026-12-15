@@ -501,7 +501,7 @@ function Intro({ onStart }: { onStart: () => void }) {
         </span>
       </div>
       <p className="mt-6 text-[13px] text-neutral-400">
-        Built for HR and People leaders, owners, and leaders of leaders.
+        Built for HR and L&amp;D leaders, founders and owners, and leaders of leaders.
       </p>
     </div>
   );

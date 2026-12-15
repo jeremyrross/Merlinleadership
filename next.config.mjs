@@ -26,7 +26,11 @@ const nextConfig = {
   poweredByHeader: false,
   // Writing-first version: the /talk page is parked on the sales-funnel branch.
   async redirects() {
-    return [{ source: "/talk", destination: "/about", permanent: false }];
+    return [
+      { source: "/talk", destination: "/about", permanent: false },
+      // One smoke test now: the founders page sends people to the shared page.
+      { source: "/for-founders", destination: "/for-hr", permanent: false },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

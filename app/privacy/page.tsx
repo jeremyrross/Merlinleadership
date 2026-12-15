@@ -118,6 +118,7 @@ export default function Privacy() {
             <li>
               <strong className="text-neutral-900 font-medium">PostHog</strong> records
               how far visitors get through the Level Up diagnostic and its landing pages.
+              This data is stored in Europe.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Notion</strong> is where

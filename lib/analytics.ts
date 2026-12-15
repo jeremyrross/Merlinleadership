@@ -2,13 +2,13 @@
 
 import type { PostHog } from "posthog-js";
 
-// Funnel tracking for the smoke test, sent to PostHog (US cloud).
+// Funnel tracking for the smoke test, sent to PostHog (EU cloud).
 // Only steps are sent: which page, which screen, which question number,
 // the score and level. Never answers' text, names or email addresses.
 //
 // The key is PostHog's public project key, which is meant to sit in page code.
-const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || "phc_wBRxtdUf9m9KPdzT4A5wyJCGJNYCtAxQNsstuVExN7nc";
-const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
+const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || "phc_AmZN7PQ9gQ3Q7vsKMqMnkLAQCcCxtDeWffaqCEfxiFsN";
+const HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com";
 
 // PostHog loads after the page, so it doesn't slow the first screen.
 let client: Promise<PostHog | null> | null = null;
@@ -20,7 +20,7 @@ function load(): Promise<PostHog | null> {
       .then(({ default: posthog }) => {
         posthog.init(KEY, {
           api_host: HOST,
-          ui_host: "https://us.posthog.com",
+          ui_host: "https://eu.posthog.com",
           // Only the named events below; no automatic click, form or page capture.
           autocapture: false,
           capture_pageview: false,

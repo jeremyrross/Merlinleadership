@@ -90,7 +90,7 @@ export default function Privacy() {
           <ul className="mt-3 space-y-2 list-disc pl-5">
             <li>
               <strong className="text-neutral-900 font-medium">Formspree</strong> stores
-              signups made before we moved to Substack, Level Up diagnostic
+              signups made before we moved to Substack, and Level Up diagnostic
               answers.
             </li>
             <li>

@@ -3,9 +3,9 @@ import Link from "next/link";
 import s from "@/components/levelup/levelup.module.css";
 import { landingSources, type LandingSource } from "@/lib/smoke-test";
 
-// A single, calm screen in the same style as the /levelup check's opening.
-// No form: people start the check straight away and only give an email at
-// the end, if they want the full report.
+// A single, calm screen in the same style as the /levelup diagnostic's opening.
+// No form: people start the diagnostic straight away and only give an email
+// at the end.
 export type StartContent = {
   source: LandingSource;
   pill: string;
@@ -30,21 +30,19 @@ export default function StartPage({ c }: { c: StartContent }) {
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
           <span>⏱ About 6 minutes</span>
           <span>12 questions</span>
-          <span>Your score right away</span>
+          <span>Free</span>
         </div>
 
         <div className="mt-10">
-          <p className="text-[13px] font-semibold text-neutral-700">Finish the check to unlock:</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <p className="text-[13px] font-semibold text-neutral-700">Finish the diagnostic and you get, right away:</p>
+          <div className={`mt-3 grid gap-3 ${c.gets.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
             {c.gets.map((g) => (
               <div key={g.title} className="rounded-lg border border-neutral-200 bg-white/90 p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-[15px] font-semibold leading-snug text-neutral-900">{g.title}</p>
                   <LockIcon />
                 </div>
-                <p className={`mt-2 text-[13px] leading-snug text-neutral-500 ${s.locked}`} aria-hidden>
-                  {g.line}
-                </p>
+                <p className="mt-2 text-[13px] leading-snug text-neutral-500">{g.line}</p>
               </div>
             ))}
           </div>
@@ -55,14 +53,14 @@ export default function StartPage({ c }: { c: StartContent }) {
             href={href}
             className="group inline-flex items-center gap-2 rounded-md bg-orange-500 px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-base hover:bg-orange-600 hover:shadow-lg active:scale-[.98]"
           >
-            Start the check
+            Start the diagnostic
             <span className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden>
               →
             </span>
           </Link>
         </div>
         <p className="mt-5 text-[13px] text-neutral-500">
-          No sign-up to start. You only add your email at the end, if you want the full report.
+          No sign-up to start. Add your email at the end, and your workbook and diagnosis come to you right away.
         </p>
         <p className="mt-10 border-t border-neutral-200 pt-5 text-[13px] text-neutral-400">
           Made by Jeremy Ross of Merlin Leadership, after over twenty years in leadership roles.

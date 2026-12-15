@@ -1,7 +1,7 @@
 // The two smoke-test landing pages. Each sign-up and each finished check is
 // tagged with the page it came from, so the two can be compared.
 export const landingSources = {
-  hr: { id: "hr", path: "/for-hr", label: "HR and L&D page (/for-hr)" },
+  hr: { id: "hr", path: "/levelup", label: "Level Up landing page (/levelup)" },
   founders: { id: "founders", path: "/for-founders", label: "Founders page (/for-founders)" },
 } as const;
 

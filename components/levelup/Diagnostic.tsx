@@ -946,8 +946,8 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
         <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-teal-700">You're all set</p>
         <h3 className="mt-2 text-[24px] font-bold text-neutral-900">Thanks, {name.trim()}.</h3>
         <p className="mt-2 text-neutral-700">
-          Your full report is on its way to {email.trim()}. If it isn't there in a few minutes, check your spam
-          folder.
+          Your full report is on its way to {email.trim()}. Your Level Up workbook follows in a separate email.
+          If the report isn't there in a few minutes, check your spam folder.
         </p>
       </section>
     );
@@ -1035,9 +1035,6 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
             {error}
           </p>
         )}
-        <p className="rounded-md border border-dashed border-neutral-300 px-3 py-2 text-[12px] text-neutral-500">
-          Preview build: this sends a real email and saves to Formspree. The workbook PDF isn't attached yet.
-        </p>
       </form>
     </section>
   );

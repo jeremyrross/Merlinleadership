@@ -28,7 +28,7 @@ export default function SignupForm({ source, button, tone = "light" }: Props) {
   const dark = tone === "dark";
   const nameOk = name.trim().length > 0;
   const emailOk = EMAIL.test(email.trim());
-  const checkUrl = `/levelup?from=${landingSources[source].id}`;
+  const checkUrl = `/levelup/start?from=${landingSources[source].id}`;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

@@ -28,8 +28,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/talk", destination: "/about", permanent: false },
-      // One smoke test now: the founders page sends people to the shared page.
-      { source: "/for-founders", destination: "/for-hr", permanent: false },
+      // One smoke test now, at /levelup. Older test addresses send people there.
+      { source: "/for-founders", destination: "/levelup", permanent: false },
+      { source: "/for-hr", destination: "/levelup", permanent: false },
     ];
   },
   async headers() {

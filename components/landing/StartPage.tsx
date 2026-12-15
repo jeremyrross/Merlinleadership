@@ -12,11 +12,12 @@ export type StartContent = {
   pill: string;
   headline: ReactNode;
   sub: string;
+  workbook?: string;
   gets: { title: string; line: string }[];
 };
 
 export default function StartPage({ c }: { c: StartContent }) {
-  const href = `/levelup?from=${landingSources[c.source].id}`;
+  const href = `/levelup/start?from=${landingSources[c.source].id}`;
   return (
     <main className={`${s.stage} min-h-[calc(100vh-82px)]`}>
       <TrackView event="Landing page viewed" props={{ page: c.source }} />
@@ -29,6 +30,11 @@ export default function StartPage({ c }: { c: StartContent }) {
           {c.headline}
         </h1>
         <p className="mt-5 max-w-[580px] text-lg leading-relaxed text-neutral-600">{c.sub}</p>
+        {c.workbook && (
+          <p className="mt-4 max-w-[580px] rounded-lg border border-teal-200 bg-teal-50/80 px-4 py-3 text-[15px] leading-relaxed text-teal-900">
+            {c.workbook}
+          </p>
+        )}
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
           <span>⏱ About 6 minutes</span>
           <span>12 questions</span>
@@ -36,7 +42,7 @@ export default function StartPage({ c }: { c: StartContent }) {
         </div>
 
         <div className="mt-10">
-          <p className="text-[13px] font-semibold text-neutral-700">Finish the diagnostic and you get, right away:</p>
+          <p className="text-[13px] font-semibold text-neutral-700">Free when you finish:</p>
           <div className={`mt-3 grid gap-3 ${c.gets.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
             {c.gets.map((g) => (
               <div key={g.title} className="rounded-lg border border-neutral-200 bg-white/90 p-4 shadow-sm">
@@ -62,7 +68,7 @@ export default function StartPage({ c }: { c: StartContent }) {
           </Link>
         </div>
         <p className="mt-5 text-[13px] text-neutral-500">
-          No sign-up to start. Add your email at the end, and your workbook and diagnosis come to you right away.
+          No sign-up to start. Add your email at the end, and we&apos;ll send you your diagnosis and the workbook.
         </p>
         <p className="mt-10 border-t border-neutral-200 pt-5 text-[13px] text-neutral-400">
           Made by Jeremy Ross of Merlin Leadership, after over twenty years in leadership roles.

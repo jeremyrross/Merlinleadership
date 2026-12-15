@@ -54,7 +54,7 @@ const content: LandingContent = {
     },
     {
       title: "Get your plan",
-      body: "Your full report by email with first steps, and Getting Ready to Level Up, a six-month workbook for your next leaders.",
+      body: "Your full report by email with first steps, and Getting Ready to Level Up, a workbook for your next leaders.",
     },
   ],
   beliefTitle: "Every leader on your team can level up.",

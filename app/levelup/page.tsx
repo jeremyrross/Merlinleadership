@@ -24,7 +24,7 @@ const content: StartContent = {
   gets: [
     {
       title: "The Level Up workbook",
-      line: "Getting Ready to Level Up: six months of practice on the five skills your future leaders need before they're promoted.",
+      line: "Getting Ready to Level Up: practise the five skills your future leaders need before they're promoted, one small rep at a time.",
     },
     {
       title: "Where to start",

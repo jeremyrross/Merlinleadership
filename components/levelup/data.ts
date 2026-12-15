@@ -195,7 +195,7 @@ export function bandFor(score: number): Band {
 export const rewards = [
   {
     title: "The Level Up workbook",
-    line: "Getting Ready to Level Up: a six-month workbook you hand to your next leaders before they're promoted.",
+    line: "Getting Ready to Level Up: a workbook you hand to your next leaders so they're ready before they're promoted.",
   },
   {
     title: "Your score and where to start",

@@ -39,6 +39,7 @@ const SCREENS: Screen[] = [
 import { scoreResults, type Answer } from "./scoring";
 import { useTurnstile } from "@/lib/useTurnstile";
 import { isLandingSource, SIGNUP_KEY, SOURCE_KEY } from "@/lib/smoke-test";
+import { track } from "@/lib/analytics";
 
 type State = {
   step: number;
@@ -83,6 +84,7 @@ export default function Diagnostic() {
       const from = new URLSearchParams(window.location.search).get("from");
       if (from) firstStep.current = 1;
       if (isLandingSource(from)) window.localStorage.setItem(SOURCE_KEY, from);
+      track("Diagnostic opened", { from: isLandingSource(from) ? from : from ? "other" : "direct" });
     } catch {
       /* ignore */
     }
@@ -116,6 +118,22 @@ export default function Diagnostic() {
   }, [state, loaded]);
 
   const screen = SCREENS[state.step];
+
+  // Funnel steps for PostHog: each screen shown, plus the milestones. Only the
+  // step and question numbers go out, never what anyone wrote or picked.
+  const lastTracked = useRef(-1);
+  useEffect(() => {
+    if (!loaded || lastTracked.current === state.step) return;
+    lastTracked.current = state.step;
+    const name = screenName(screen);
+    track("Diagnostic step viewed", { step: state.step, screen: name });
+    if (screen.kind === "pain") track("Diagnostic started");
+    if (screen.kind === "reflect") track("Questions finished");
+    if (screen.kind === "results") {
+      const r = scoreResults(state.answers);
+      track("Score shown", { score: r.score, level: r.band.name });
+    }
+  }, [loaded, state.step, screen, state.answers]);
 
   const go = useCallback((delta: number) => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
@@ -152,6 +170,7 @@ export default function Diagnostic() {
   const pick = (value: Answer) => {
     if (screen.kind !== "question") return;
     const i = screen.index;
+    track("Question answered", { question: i + 1 });
     setState((st) => {
       const answers = [...st.answers];
       answers[i] = value;
@@ -368,6 +387,12 @@ export default function Diagnostic() {
 }
 
 /* ------------------------------------------------------------------------ */
+
+function screenName(screen: Screen): string {
+  if (screen.kind === "setup") return `setup-${setupQuestions[screen.index].id}`;
+  if (screen.kind === "question") return `question-${screen.index + 1}`;
+  return screen.kind;
+}
 
 function SectionLabel({ screen }: { screen: Screen }) {
   let text = "";
@@ -970,6 +995,7 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
               }),
             });
             if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+            track("Email submitted", { wants_call: call, wants_notes: notes, level: band.name });
             setDone(true);
           } catch {
             setError("Something went wrong sending your report. Please try again in a moment.");

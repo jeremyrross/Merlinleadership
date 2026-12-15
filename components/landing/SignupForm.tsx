@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTurnstile } from "@/lib/useTurnstile";
 import { landingSources, SIGNUP_KEY, SOURCE_KEY, type LandingSource } from "@/lib/smoke-test";
+import { track } from "@/lib/analytics";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -54,6 +55,7 @@ export default function SignupForm({ source, button, tone = "light" }: Props) {
       if (!res.ok) throw new Error(`Request failed: ${res.status}`);
       const data = await res.json().catch(() => ({}));
       setNotSaved(data?.saved === false);
+      track("Landing sign-up submitted", { page: source });
       try {
         // Lets the check fill in their name and email, and know where they came from.
         window.localStorage.setItem(SOURCE_KEY, source);

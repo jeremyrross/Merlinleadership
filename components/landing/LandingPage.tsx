@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import SignupForm from "@/components/landing/SignupForm";
 import type { LandingSource } from "@/lib/smoke-test";
+import TrackView from "@/components/analytics/TrackView";
 import portrait from "@/public/images/jeremy-ross.jpg";
 
 export type LandingContent = {
@@ -36,6 +37,7 @@ function Eyebrow({ children, dark }: { children: ReactNode; dark?: boolean }) {
 export default function LandingPage({ c }: { c: LandingContent }) {
   return (
     <main>
+      <TrackView event="Landing page viewed" props={{ page: c.source }} />
       {/* 1. The hook and the first sign-up form */}
       <section className="relative overflow-hidden bg-neutral-950 text-white">
         <div

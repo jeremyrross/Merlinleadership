@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import s from "@/components/levelup/levelup.module.css";
 import { landingSources, type LandingSource } from "@/lib/smoke-test";
+import TrackView from "@/components/analytics/TrackView";
 
 // A single, calm screen in the same style as the /levelup diagnostic's opening.
 // No form: people start the diagnostic straight away and only give an email
@@ -18,6 +19,7 @@ export default function StartPage({ c }: { c: StartContent }) {
   const href = `/levelup?from=${landingSources[c.source].id}`;
   return (
     <main className={`${s.stage} min-h-[calc(100vh-82px)]`}>
+      <TrackView event="Landing page viewed" props={{ page: c.source }} />
       <div className={`mx-auto max-w-[760px] px-5 sm:px-8 py-12 sm:py-20 ${s.stagger}`}>
         <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[.12em] text-teal-700">
           <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden />

@@ -49,6 +49,12 @@ export default function Privacy() {
             are viewed, your country, and your browser type. These statistics do not use
             cookies and are not used to identify you personally.
           </p>
+          <p className="mt-3">
+            <strong className="text-neutral-900 font-medium">On the Level Up diagnostic and its landing pages</strong>,
+            we also record how far visitors get, such as which screen they reached and whether they saw their
+            score, so we can see where people stop. This uses a random ID stored in your browser and is not tied
+            to your name or email. We don&apos;t send your answers, what you write or your email address for this.
+          </p>
         </section>
 
         <section>
@@ -108,6 +114,10 @@ export default function Privacy() {
             <li>
               <strong className="text-neutral-900 font-medium">Vercel</strong> hosts the
               site and provides anonymous traffic statistics.
+            </li>
+            <li>
+              <strong className="text-neutral-900 font-medium">PostHog</strong> records
+              how far visitors get through the Level Up diagnostic and its landing pages.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Notion</strong> is where

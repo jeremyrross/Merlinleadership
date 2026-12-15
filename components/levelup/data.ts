@@ -116,7 +116,7 @@ export const questions: { leak: number; text: string }[] = [
   { leak: 2, text: "New leaders practise skills in real situations, not just learn the theory." },
   { leak: 2, text: "Our training builds in deliberate practice, so new skills become lasting habits." },
   { leak: 3, text: "Senior managers are actively involved in newer leaders' learning." },
-  { leak: 3, text: "Leadership development is consistent across the organization, not left to each department head." },
+  { leak: 3, text: "Every new leader gets the same core preparation, whichever team they lead or whoever they report to." },
   { leak: 4, text: "Leaders learn skills they can use right away in their daily work." },
   { leak: 4, text: "We have clear leadership standards, and we hold leaders accountable to them." },
   { leak: 5, text: "Months after training, I see new leaders applying their skills consistently." },

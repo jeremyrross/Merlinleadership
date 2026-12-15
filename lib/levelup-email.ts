@@ -29,7 +29,7 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
   const { score, band, perLeak, biggest, notSure } = r.results;
   const first = r.name.trim().split(" ")[0] || "";
   const workbook = workbookUrl();
-  const subject = `Your leadership stickiness score: ${score}`;
+  const subject = `Your Leadership Readiness Score: ${score}`;
   const p = (body: string) =>
     `<p style="margin:0 0 14px 0;font-family:${SANS};font-size:16px;line-height:1.6;color:#2c2c2b;">${body}</p>`;
   const label = (t: string) =>
@@ -42,7 +42,7 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
       const pct = Math.round((value / max) * 100);
       const weak = leak.id === biggest.leak.id;
       return `<tr>
-        <td style="padding:8px 0;font-family:${SANS};font-size:15px;color:#1a1a19;${weak ? "font-weight:600;" : ""}">${esc(leak.name)}${weak ? " &middot; biggest leak" : ""}</td>
+        <td style="padding:8px 0;font-family:${SANS};font-size:15px;color:#1a1a19;${weak ? "font-weight:600;" : ""}">${esc(leak.name)}${weak ? " &middot; biggest gap" : ""}</td>
         <td style="padding:8px 0 8px 12px;font-family:${SANS};font-size:15px;color:#1a1a19;text-align:right;white-space:nowrap;">${value} of ${max}</td>
       </tr>
       <tr><td colspan="2" style="padding:0 0 6px 0;">
@@ -69,9 +69,9 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     </tr></table>
     ${notSure ? p(`You answered "Not sure" ${notSure === 1 ? "once" : `${notSure} times`}. Those count low on purpose: if nobody can tell whether something is happening, nobody is checking.`) : ""}
     ${r.pain.trim() ? label("What you said at the start") + quote(r.pain) : ""}
-    ${label("Your six leaks")}
+    ${label("Your six gaps")}
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${rows}</table>
-    ${label(`Your biggest leak: ${esc(biggest.leak.name)}`)}
+    ${label(`Where to start: ${esc(biggest.leak.name)}`)}
     ${p(esc(biggest.leak.short))}
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${steps}</table>
     ${r.reflection.trim() ? label("What you'd change first") + quote(r.reflection) : ""}
@@ -79,8 +79,8 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     ${p(esc(band.next))}
     ${
       workbook
-        ? p(`Your copy of <a href="${esc(workbook)}" style="color:#08677b;">Getting Ready to Level Up</a> is ready. Hand it to someone you're getting ready for their next role.`)
-        : p("Your copy of Getting Ready to Level Up, the six-month workbook for your next leaders, follows in a separate email.")
+        ? p(`Your copy of the Level Up workbook, <a href="${esc(workbook)}" style="color:#08677b;">Getting Ready to Level Up</a>, is ready. Hand it to someone you're getting ready for their next role.`)
+        : p("Your copy of the Level Up workbook, Getting Ready to Level Up, follows in a separate email.")
     }
     ${p(`If you'd like to talk any of this through, just reply. It comes straight to me.`)}
     <p style="margin:24px 0 0 0;font-family:${SERIF};font-style:italic;font-size:18px;color:#1a1a19;">Jeremy</p>
@@ -94,14 +94,14 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
   const text = [
     first ? `${first}, here's your full report.` : "Here's your full report.",
     "",
-    `Your score: ${score} out of 100 (${band.name})`,
+    `Your Leadership Readiness Score: ${score} out of 100 (${band.name})`,
     band.meaning,
     ...(r.pain.trim() ? ["", "What you said at the start:", r.pain.trim()] : []),
     "",
-    "Your six leaks:",
-    ...perLeak.map(({ leak, value, max }) => `- ${leak.name}: ${value} of ${max}${leak.id === biggest.leak.id ? " (biggest leak)" : ""}`),
+    "Your six gaps:",
+    ...perLeak.map(({ leak, value, max }) => `- ${leak.name}: ${value} of ${max}${leak.id === biggest.leak.id ? " (biggest gap)" : ""}`),
     "",
-    `Your biggest leak: ${biggest.leak.name}`,
+    `Where to start: ${biggest.leak.name}`,
     biggest.leak.short,
     ...biggest.leak.steps.map((s, i) => `${i + 1}. ${s}`),
     ...(r.reflection.trim() ? ["", "What you'd change first:", r.reflection.trim()] : []),
@@ -109,8 +109,8 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     `A good next step: ${band.next}`,
     "",
     workbook
-      ? `Your copy of Getting Ready to Level Up: ${workbook}`
-      : "Your copy of Getting Ready to Level Up follows in a separate email.",
+      ? `Your copy of the Level Up workbook, Getting Ready to Level Up: ${workbook}`
+      : "Your copy of the Level Up workbook, Getting Ready to Level Up, follows in a separate email.",
     "",
     "If you'd like to talk any of this through, just reply. It comes straight to me.",
     "",

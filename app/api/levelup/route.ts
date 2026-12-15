@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
   const results = scoreResults(typed);
 
   const record: Record<string, string | number> = {
-    _subject: `Level Up check: ${name}${org ? ` (${org})` : ""}, score ${results.score}`,
+    _subject: `Level Up diagnostic: ${name}${org ? ` (${org})` : ""}, score ${results.score}`,
     form: "levelup",
     "Came from": isLandingSource(body.source) ? landingSources[body.source].label : "Direct to /levelup",
     name,
@@ -94,14 +94,14 @@ export async function POST(req: NextRequest) {
     "Wants leadership notes": wantsNotes ? "Yes" : "No",
     Score: results.score,
     Band: results.band.name,
-    "Biggest leak": results.biggest.leak.name,
+    "Biggest gap": results.biggest.leak.name,
     "Not sure answers": results.notSure,
   };
   for (const { leak, value, max } of results.perLeak) {
-    record[`Leak ${leak.id}: ${leak.name}`] = `${value} of ${max}`;
+    record[`Gap ${leak.id}: ${leak.name}`] = `${value} of ${max}`;
   }
   for (const [prompt, label] of Object.entries(setup)) record[prompt] = label;
-  record["What's not sticking (their words)"] = pain || "";
+  record["Biggest pain point (their words)"] = pain || "";
   questions.forEach((q, i) => {
     record[`Q${i + 1}: ${q.text}`] = answerLabel(typed[i]);
   });

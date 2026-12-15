@@ -1,4 +1,4 @@
-// Content for the /levelup leadership stickiness check.
+// Content for the /levelup leadership diagnostic.
 // Source: "Merlin free leadership diagnostic (draft)" Claude Doc, Dec 2026.
 
 export type Choice = { value: string; label: string };
@@ -12,15 +12,15 @@ export const setupQuestions: {
     id: "role",
     prompt: "What's your role?",
     choices: [
-      { value: "hr", label: "HR or People" },
-      { value: "exec", label: "Owner or executive" },
-      { value: "leader", label: "Leader of other leaders" },
+      { value: "hr", label: "HR or People leader" },
+      { value: "exec", label: "Owner or Executive" },
+      { value: "leader", label: "Senior leader" },
       { value: "other", label: "Something else" },
     ],
   },
   {
     id: "level",
-    prompt: "Which leaders are you thinking about?",
+    prompt: "Which level of leadership concerns you most?",
     choices: [
       { value: "frontline", label: "Frontline supervisors" },
       { value: "middle", label: "Middle managers" },
@@ -111,18 +111,18 @@ export const leaks: Leak[] = [
 ];
 
 export const questions: { leak: number; text: string }[] = [
-  { leak: 1, text: "When someone moves into a leadership role, we support them in their first 90 days, not months later." },
-  { leak: 1, text: "Before we train a leader, we know where they're starting from, for example through a short assessment or a talk with their manager." },
-  { leak: 2, text: "Our leadership training has leaders practise on their own real situations, not only learn the ideas." },
-  { leak: 2, text: "Between and after sessions, there are reminders, practice tasks or check-ins that keep the new habits going." },
-  { leak: 3, text: "Each leader's own manager knows what they're learning and coaches them on it." },
-  { leak: 3, text: "A leader's growth here doesn't depend on which boss they happen to get." },
-  { leak: 4, text: "What leaders learn shows up in our everyday routines, such as one-on-ones, team huddles and performance reviews." },
-  { leak: 4, text: "We have a shared picture of what a good leader does here, and it's part of how we hire, promote and review leaders." },
-  { leak: 5, text: "A month or two after training, you can see leaders using it on the job." },
-  { leak: 5, text: "We measure what changed after leadership development, beyond who attended, for example behaviour, team feedback, turnover or survey scores." },
-  { leak: 6, text: "We judge our leaders on how they lead people, not only on the numbers they hit." },
-  { leak: 6, text: "When we roll out a change, our leaders bring their teams through it, and it's still in place three months later." },
+  { leak: 1, text: "Someone checks in with new leaders regularly in their first 90 days." },
+  { leak: 1, text: "We assess each leader's starting point before training them." },
+  { leak: 2, text: "New leaders practise skills in real situations, not just learn the theory." },
+  { leak: 2, text: "Our training builds in deliberate practice, so new skills become lasting habits." },
+  { leak: 3, text: "Senior managers are actively involved in newer leaders' learning." },
+  { leak: 3, text: "Leadership development is consistent across the organization, not left to each department head." },
+  { leak: 4, text: "Leaders learn skills they can use right away in their daily work." },
+  { leak: 4, text: "We have clear leadership standards, and we hold leaders accountable to them." },
+  { leak: 5, text: "Months after training, I see new leaders applying their skills consistently." },
+  { leak: 5, text: "We measure the impact of leadership development, not just attendance." },
+  { leak: 6, text: "We evaluate leaders on how they lead people, not just on results." },
+  { leak: 6, text: "Our leaders manage change well, and the changes last." },
 ];
 
 export const scale: { label: string; score: number; key: string }[] = [
@@ -154,40 +154,51 @@ export const budgetOptions: Choice[] = [
 
 export type Band = { name: string; meaning: string; next: string };
 
+// Leadership Readiness Score: five levels.
 export function bandFor(score: number): Band {
-  if (score < 40)
+  if (score <= 20)
     return {
-      name: "Mostly fading",
+      name: "Getting Started",
       meaning:
-        "Most of your development is one-off. Leaders slip back to the old way within weeks, and results and culture pay for it.",
+        "Leadership development here is mostly left to chance. New leaders learn on the job, and results and culture pay for it.",
       next: "A free 30-minute call to pick one team for a 90-day pilot.",
     };
-  if (score < 70)
+  if (score <= 40)
     return {
-      name: "Partly sticking",
+      name: "Emerging",
       meaning:
-        "Some of it holds, but it leaks at one or two clear points, usually the boss or the follow-up.",
-      next: "A 90-day pilot on one team, aimed at your biggest leak and measured at 45 and 90 days.",
+        "A few good pieces are in place, but most development is one-off. Leaders slip back to the old way within weeks.",
+      next: "A free 30-minute call to pick one team for a 90-day pilot.",
+    };
+  if (score <= 60)
+    return {
+      name: "Developing",
+      meaning:
+        "Some of it holds, but there are one or two clear gaps, usually the manager or the follow-up.",
+      next: "A 90-day pilot on one team, aimed at your biggest gap and measured at 45 and 90 days.",
+    };
+  if (score <= 80)
+    return {
+      name: "Strong",
+      meaning:
+        "Most of your development turns into real change. Closing your biggest gap would make it consistent.",
+      next: "A 90-day pilot on your biggest gap, measured at 45 and 90 days.",
     };
   return {
-    name: "Mostly sticking",
+    name: "Leading the Way",
     meaning:
       "Development is built into how work runs here. Your next gain is proving it, and keeping it as people change roles.",
-    next: "A 45 and 90 day scorecard to show the change, or a check on another level of leaders.",
+    next: "A 45 and 90 day scorecard to show the change, or a diagnostic on another level of leaders.",
   };
 }
 
 export const rewards = [
   {
-    title: "Getting Ready to Level Up",
-    line: "A six-month workbook you hand to your next leaders before they're promoted.",
+    title: "The Level Up workbook",
+    line: "Getting Ready to Level Up: a six-month workbook you hand to your next leaders before they're promoted.",
   },
   {
-    title: "Five skills, one at a time",
-    line: "Communicating, listening, feedback, delegating and learning how to learn.",
-  },
-  {
-    title: "Your biggest leak",
-    line: "A page on where your development leaks most, with first steps to fix it.",
+    title: "Your score and where to start",
+    line: "Your Leadership Readiness Score, your biggest gap, and first steps to close it.",
   },
 ];

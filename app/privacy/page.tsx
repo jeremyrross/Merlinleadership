@@ -33,7 +33,7 @@ export default function Privacy() {
             .
           </p>
           <p className="mt-3">
-            <strong className="text-neutral-900 font-medium">If you take the Level Up check</strong>{" "}
+            <strong className="text-neutral-900 font-medium">If you take the Level Up diagnostic</strong>{" "}
             at <Link href="/levelup" className="text-teal-700 hover:underline">/levelup</Link> and ask
             for your report, we collect your first name, email address, organization if you give it,
             your answers, your score and anything you write in the open questions.
@@ -55,7 +55,7 @@ export default function Privacy() {
           <h2 className={sectionHeading}>How We Use Your Information</h2>
           <p>
             Your email address is used to send you updates from{" "}
-            {site.name}, and, if you take the Level Up check, to send you your
+            {site.name}, and, if you take the Level Up diagnostic, to send you your
             report. We only add you to our updates or contact you about a call if
             you tick the box asking for it. Your written answers may be used,
             without your name, to improve {site.name}. Anonymous traffic statistics are used to understand which
@@ -88,7 +88,7 @@ export default function Privacy() {
           <ul className="mt-3 space-y-2 list-disc pl-5">
             <li>
               <strong className="text-neutral-900 font-medium">Formspree</strong> stores
-              signups made before we moved to Substack, Level Up check
+              signups made before we moved to Substack, Level Up diagnostic
               answers and landing page sign-ups.
             </li>
             <li>
@@ -97,7 +97,7 @@ export default function Privacy() {
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Resend</strong> sends
-              Level Up check reports, and sent emails to people who signed up
+              Level Up diagnostic reports, and sent emails to people who signed up
               before we moved to Substack.
             </li>
             <li>

@@ -72,12 +72,16 @@ export default function Diagnostic() {
   const [resumed, setResumed] = useState(false);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  // Arriving from a landing page (?from=...) skips the intro screen, since the
+  // landing page already did that job.
+  const firstStep = useRef(0);
 
-  // Remember which landing page sent them here, so the finished check can be
+  // Remember which landing page sent them here, so the finished diagnostic can be
   // compared by page. Only the two known pages are kept.
   useEffect(() => {
     try {
       const from = new URLSearchParams(window.location.search).get("from");
+      if (from) firstStep.current = 1;
       if (isLandingSource(from)) window.localStorage.setItem(SOURCE_KEY, from);
     } catch {
       /* ignore */
@@ -98,6 +102,7 @@ export default function Diagnostic() {
     } catch {
       /* ignore */
     }
+    setState((st) => (st.step < firstStep.current ? { ...st, step: firstStep.current } : st));
     setLoaded(true);
   }, []);
 
@@ -118,7 +123,7 @@ export default function Diagnostic() {
     setResumed(false);
     setState((st) => ({
       ...st,
-      step: Math.min(Math.max(st.step + delta, 0), SCREENS.length - 1),
+      step: Math.min(Math.max(st.step + delta, firstStep.current), SCREENS.length - 1),
     }));
   }, []);
 
@@ -135,7 +140,7 @@ export default function Diagnostic() {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     setDir("back");
     setResumed(false);
-    setState(EMPTY);
+    setState({ ...EMPTY, step: firstStep.current });
   };
 
   // Progress counts the parts people answer, intro and results excluded.
@@ -237,8 +242,8 @@ export default function Diagnostic() {
           {screen.kind === "pain" && (
             <TextStep
               eyebrow="Before we start"
-              title="In a sentence or two, what's your biggest leadership pain point in your organization right now?"
-              hint="No right answer. Just what comes to mind first."
+              title="What's the biggest leadership pain point in your organization right now?"
+              hint="A sentence or two. No right answer, just what comes to mind first."
               value={state.pain}
               onChange={(pain) => setState((st) => ({ ...st, pain }))}
               onNext={() => go(1)}
@@ -345,8 +350,6 @@ export default function Diagnostic() {
           {screen.kind === "results" && (
             <Results
               results={results}
-              pain={state.pain}
-              reflection={state.reflection}
               answersData={{
                 pain: state.pain,
                 setup: state.setup,
@@ -421,15 +424,15 @@ function Intro({ onStart }: { onStart: () => void }) {
     <div className={s.stagger}>
       <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[.12em] text-teal-700">
         <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden />
-        Free leadership check
+        Free leadership diagnostic
       </p>
       <h1 className="mt-5 text-[34px] sm:text-[52px] font-bold leading-[1.05] tracking-[-0.025em] text-neutral-900 text-balance">
         How much of your leadership development{" "}
         <span className="font-serif font-medium italic text-teal-700">actually sticks?</span>
       </h1>
       <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-neutral-600">
-        Most leadership training fades within weeks. This check shows how much of yours holds, and
-        the one place it leaks the most.
+        Most leadership training fades within weeks. This diagnostic shows how much of yours holds,
+        and your biggest gap.
       </p>
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
         <span>⏱ About 6 minutes</span>
@@ -438,8 +441,8 @@ function Intro({ onStart }: { onStart: () => void }) {
       </div>
 
       <div className="mt-10">
-        <p className="text-[13px] font-semibold text-neutral-700">Finish the check to unlock:</p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <p className="text-[13px] font-semibold text-neutral-700">Finish the diagnostic to unlock:</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {rewards.map((r) => (
             <div
               key={r.title}
@@ -463,7 +466,7 @@ function Intro({ onStart }: { onStart: () => void }) {
           onClick={onStart}
           className="group inline-flex items-center gap-2 rounded-md bg-orange-500 px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-base hover:bg-orange-600 hover:shadow-lg active:scale-[.98]"
         >
-          Start the check
+          Start the diagnostic
           <span className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden>
             →
           </span>
@@ -595,14 +598,10 @@ function QuestionStep({
   onPick: (a: Answer) => void;
 }) {
   const q = questions[index];
-  const leak = leaks.find((l) => l.id === q.leak)!;
   return (
     <div>
-      <Eyebrow>
-        Leak {leak.id} of 6 · {leak.name}
-      </Eyebrow>
-      <p className="mt-2 text-[13px] text-neutral-500">How true is this for your organization?</p>
-      <h2 className="mt-4 font-serif text-[24px] sm:text-[32px] font-medium leading-[1.3] text-neutral-900 text-balance">
+      <p className="text-[15px] sm:text-[16px] font-semibold text-teal-700">How true is this for us?</p>
+      <h2 className="mt-3 font-serif text-[24px] sm:text-[32px] font-medium leading-[1.3] text-neutral-900 text-balance">
         {q.text}
       </h2>
 
@@ -697,9 +696,9 @@ function Unlock({ onNext }: { onNext: () => void }) {
   return (
     <div>
       <Eyebrow>Nice work</Eyebrow>
-      <Title>You've unlocked your toolkit.</Title>
+      <Title>You've unlocked your workbook.</Title>
       <p className="mt-3 max-w-[560px] text-neutral-600">
-        Two quick questions, then your score. Leave your email at the end and we'll send all three.
+        Two quick questions, then your score. Leave your email and we'll send you both.
       </p>
       <div className="mt-8 grid gap-3">
         {rewards.map((r, i) => (
@@ -744,14 +743,10 @@ type ResultsData = {
 
 function Results({
   results,
-  pain,
-  reflection,
   answersData,
   onRestart,
 }: {
   results: ResultsData;
-  pain: string;
-  reflection: string;
   answersData: AnswersData;
   onRestart: () => void;
 }) {
@@ -779,7 +774,7 @@ function Results({
 
   const R = 70;
   const C = 2 * Math.PI * R;
-  const tone = score < 40 ? "#ff914d" : score < 70 ? "#3aa9be" : "#027e96";
+  const tone = score <= 40 ? "#ff914d" : score <= 60 ? "#3aa9be" : "#027e96";
 
   return (
     <div>
@@ -808,7 +803,7 @@ function Results({
           </div>
         </div>
         <div>
-          <Eyebrow>Your stickiness score</Eyebrow>
+          <Eyebrow>Your Leadership Readiness Score</Eyebrow>
           <h1 className="mt-2 text-[30px] sm:text-[40px] font-bold leading-[1.1] tracking-[-0.02em] text-neutral-900">
             {band.name}
           </h1>
@@ -816,26 +811,30 @@ function Results({
         </div>
       </div>
 
-      <p className="mt-6 rounded-md bg-white/70 px-4 py-3 text-[14px] leading-relaxed text-neutral-600 border border-neutral-200">
-        Put another way, about <strong className="text-neutral-900">{100 - score} of every 100</strong> dollars or
-        hours you put into developing leaders may not be turning into lasting change. This is an estimate from
-        your answers, not a measurement.
-      </p>
+      <div className="mt-10 border-t border-neutral-200 pt-8">
+        <p className="font-serif text-[26px] sm:text-[34px] font-medium leading-[1.25] tracking-[-0.01em] text-neutral-900 text-balance">
+          About <span className="text-orange-600">{100 - score}</span> of every $100, or every 100 hours, you put
+          into developing leaders may not be turning into lasting change.
+        </p>
+        <p className="mt-3 text-[12px] text-neutral-400">Based on your responses.</p>
+      </div>
 
       {notSure >= 3 && (
-        <p className="mt-3 rounded-md border border-orange-200 bg-orange-50 px-4 py-3 text-[14px] text-orange-900">
+        <p className="mt-5 rounded-md border border-orange-200 bg-orange-50 px-4 py-3 text-[14px] text-orange-900">
           You answered “Not sure” {notSure} times. You may not have a clear view of whether your development
           sticks. A short baseline would show you.
         </p>
       )}
 
+      <EmailStep band={band} answersData={answersData} />
+
       <section className="mt-10 rounded-xl border border-orange-200 bg-gradient-to-br from-orange-50 to-white p-6 sm:p-8 shadow-sm">
-        <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-orange-700">Your biggest leak</p>
+        <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-orange-700">Your biggest gap</p>
         <h2 className="mt-2 text-[24px] sm:text-[30px] font-bold leading-tight text-neutral-900">
           {biggest.leak.name}
         </h2>
         <p className="mt-2 text-neutral-600">{biggest.leak.short}</p>
-        <p className="mt-6 text-[14px] font-semibold text-neutral-800">Three first steps you can take this month</p>
+        <p className="mt-6 text-[14px] font-semibold text-neutral-800">Where to start this month</p>
         <ol className="mt-3 space-y-3">
           {biggest.leak.steps.map((step, i) => (
             <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-neutral-700">
@@ -848,20 +847,9 @@ function Results({
         </ol>
       </section>
 
-      {pain.trim() && reflection.trim() && (
-        <section className="mt-6 grid gap-3 sm:grid-cols-2">
-          <WordsCard label="What you said at the start" text={pain} />
-          <WordsCard label="What you said at the end" text={reflection} />
-          <p className="sm:col-span-2 text-[14px] text-neutral-500">
-            Your full report puts these side by side with your biggest leak, and shows whether they point to the
-            same place.
-          </p>
-        </section>
-      )}
-
       <section className="mt-10">
         <div className="flex items-baseline justify-between">
-          <h3 className="text-[18px] font-bold text-neutral-900">All six leak points</h3>
+          <h3 className="text-[18px] font-bold text-neutral-900">All six gaps</h3>
           <span className="text-[12px] text-neutral-400">In your full report</span>
         </div>
         <div className="relative mt-4 rounded-lg border border-neutral-200 bg-white p-5">
@@ -891,22 +879,11 @@ function Results({
         </div>
       </section>
 
-      <EmailStep band={band} answersData={answersData} />
-
       <div className="mt-10 flex justify-center">
         <button type="button" onClick={onRestart} className="text-[13px] text-neutral-400 underline underline-offset-2 hover:text-neutral-700">
-          Start the check again
+          Start the diagnostic again
         </button>
       </div>
-    </div>
-  );
-}
-
-function WordsCard({ label, text }: { label: string; text: string }) {
-  return (
-    <div className="rounded-lg border border-neutral-200 bg-white/80 p-5">
-      <p className="text-[12px] font-medium text-neutral-500">{label}</p>
-      <p className="mt-2 font-serif text-[16px] italic leading-relaxed text-neutral-800">“{text.trim()}”</p>
     </div>
   );
 }
@@ -952,14 +929,14 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
   }
 
   return (
-    <section className="mt-10 rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-lg">
-      <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-teal-600">Get the rest</p>
+    <section className="mt-8 rounded-xl border border-neutral-200 bg-white p-6 sm:p-8 shadow-lg">
+      <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-teal-600">Get your workbook</p>
       <h3 className="mt-2 text-[24px] sm:text-[28px] font-bold leading-tight text-neutral-900">
         Where should we send your workbook and full report?
       </h3>
       <p className="mt-2 text-neutral-600">
-        You'll get all six leak scores, first steps for each, and Getting Ready to Level Up, the six-month workbook
-        for your next leaders.
+        You'll get the Level Up workbook, Getting Ready to Level Up, and your full report: your score, all six
+        gaps and where to start.
       </p>
 
       <form

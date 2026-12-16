@@ -149,6 +149,11 @@ export default async function PostPage({
               fetchPriority="high"
               decoding="async"
             />
+            {frontmatter.imageCaption ? (
+              <figcaption className="mt-2 px-5 sm:px-0 text-xs text-neutral-500">
+                {frontmatter.imageCaption}
+              </figcaption>
+            ) : null}
           </figure>
         ) : (
           <div className="h-px bg-neutral-200 my-11" />

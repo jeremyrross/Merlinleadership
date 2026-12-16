@@ -19,6 +19,8 @@ export type PostFrontmatter = {
   draft?: boolean;
   /** Featured photo for a local MDX post: a path under public/ or a full URL. */
   image?: string;
+  /** Small line shown under the featured photo, such as where it was taken. */
+  imageCaption?: string;
 };
 
 export type Post = {
@@ -74,6 +76,7 @@ const getNotionPosts = cache(async (): Promise<Post[]> => {
         tags: p.tags,
         author: defaultAuthorKey,
         draft: p.draft,
+        ...(p.featuredImageCaption ? { imageCaption: p.featuredImageCaption } : {}),
       },
       content: p.markdown,
       format: "md" as const,

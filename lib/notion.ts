@@ -45,10 +45,15 @@ export type NotionPost = {
    * a cache key for the image URL.
    */
   featuredImageVersion: string | null;
+  /** Short credit or place line shown under the featured photo, if any. */
+  featuredImageCaption: string | null;
 };
 
 /** Name of the Files & media property on the Blog database. */
 export const FEATURED_IMAGE_PROPERTY = "Featured image";
+
+/** Name of the text property holding the caption under the featured photo. */
+export const FEATURED_IMAGE_CAPTION_PROPERTY = "Photo caption";
 
 export function notionConfigured(): boolean {
   return Boolean(process.env.NOTION_TOKEN);
@@ -305,6 +310,7 @@ async function pageToPost(page: NotionPage): Promise<NotionPost | null> {
     draft: !published,
     markdown: renderBlocks(await fetchChildren(page.id)),
     featuredImageVersion: featuredImageVersion(props[FEATURED_IMAGE_PROPERTY]),
+    featuredImageCaption: plain(props[FEATURED_IMAGE_CAPTION_PROPERTY]).trim() || null,
   };
 }
 

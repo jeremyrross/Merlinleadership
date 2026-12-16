@@ -3,10 +3,14 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getPost } from "@/lib/posts";
 import { site } from "@/lib/site";
+import { renderFeaturedImage } from "@/lib/featured-image";
 
 export const alt = site.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Re-check every few minutes so a newly added featured photo shows up in
+// link previews without a redeploy.
+export const revalidate = 300;
 
 // Loads just the glyphs we need from Google Fonts so the card uses the same
 // Lora italic as the site. Falls back to the system serif if the fetch fails.
@@ -52,6 +56,29 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const post = await getPost(slug);
+
+  // A post with a featured photo uses the photo itself as its link preview,
+  // the way Substack does. Falls back to the text card if it can't be loaded.
+  if (post?.featuredImage) {
+    try {
+      const photo = await renderFeaturedImage(post, "og");
+      if (photo) {
+        const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
+        return new ImageResponse(
+          (
+            <div style={{ display: "flex", width: "100%", height: "100%" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} width={size.width} height={size.height} alt="" />
+            </div>
+          ),
+          { ...size }
+        );
+      }
+    } catch (error) {
+      console.error(`[opengraph-image] featured photo for ${slug}:`, error);
+    }
+  }
+
   const title = post?.frontmatter.title ?? site.name;
   const tag = (post?.frontmatter.tags ?? [])[0];
   const label = tag ? `Writing  ·  ${tag}` : "Writing";

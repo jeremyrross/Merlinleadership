@@ -67,7 +67,7 @@ export default async function PostPage({
   const post = await getPost(slug);
   if (!post) notFound();
 
-  const { frontmatter, content, format, readingTime, author } = post;
+  const { frontmatter, content, format, readingTime, author, featuredImage } = post;
   const url = absoluteUrl(`/posts/${slug}`);
 
   const related = (await getAllPosts())
@@ -90,6 +90,7 @@ export default async function PostPage({
     publisher: { "@type": "Organization", name: site.name },
     mainEntityOfPage: frontmatter.canonicalUrl || url,
     keywords: (frontmatter.tags ?? []).join(", "),
+    ...(featuredImage ? { image: absoluteUrl(featuredImage) } : {}),
   };
 
   return (
@@ -138,7 +139,20 @@ export default async function PostPage({
           )}
         </header>
 
-        <div className="h-px bg-neutral-200 my-11" />
+        {featuredImage ? (
+          <figure className="my-11 -mx-5 sm:mx-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={featuredImage}
+              alt=""
+              className="w-full h-auto max-h-[560px] object-cover sm:rounded-md bg-neutral-100"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </figure>
+        ) : (
+          <div className="h-px bg-neutral-200 my-11" />
+        )}
 
         <MdxContent source={content} format={format} />
 

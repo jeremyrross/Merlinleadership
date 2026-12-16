@@ -30,6 +30,8 @@ type NotionPage = {
 };
 
 export type NotionPost = {
+  /** Notion page id, used to look up a fresh link to the featured image. */
+  pageId: string;
   slug: string;
   title: string;
   date: string;
@@ -37,13 +39,27 @@ export type NotionPost = {
   tags: string[];
   draft: boolean;
   markdown: string;
+  /**
+   * Short fingerprint of the photo in the "Featured image" property, or null
+   * when there is none. It changes when the photo is replaced, so it doubles as
+   * a cache key for the image URL.
+   */
+  featuredImageVersion: string | null;
 };
+
+/** Name of the Files & media property on the Blog database. */
+export const FEATURED_IMAGE_PROPERTY = "Featured image";
 
 export function notionConfigured(): boolean {
   return Boolean(process.env.NOTION_TOKEN);
 }
 
-async function notionFetch(path: string, init?: RequestInit, attempt = 0): Promise<any> {
+async function notionFetch(
+  path: string,
+  init?: RequestInit,
+  attempt = 0,
+  fresh = false
+): Promise<any> {
   const res = await fetch(`https://api.notion.com/v1${path}`, {
     ...init,
     headers: {
@@ -51,13 +67,13 @@ async function notionFetch(path: string, init?: RequestInit, attempt = 0): Promi
       "Notion-Version": NOTION_VERSION,
       "Content-Type": "application/json",
     },
-    next: { revalidate: REVALIDATE_SECONDS },
+    ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: REVALIDATE_SECONDS } }),
   });
 
   if (res.status === 429 && attempt < 4) {
     const wait = Number(res.headers.get("retry-after") ?? "1") * 1000;
     await new Promise((r) => setTimeout(r, wait));
-    return notionFetch(path, init, attempt + 1);
+    return notionFetch(path, init, attempt + 1, fresh);
   }
   if (!res.ok) {
     throw new Error(`Notion API ${res.status} on ${path}: ${await res.text()}`);
@@ -219,6 +235,56 @@ function plain(prop: any): string {
   return (items as RichText[]).map((t) => t.plain_text).join("").trim();
 }
 
+// ---------------------------------------------------------------------------
+// Featured image
+// ---------------------------------------------------------------------------
+
+type NotionFile =
+  | { name: string; type: "file"; file: { url: string } }
+  | { name: string; type: "external"; external: { url: string } };
+
+function firstFile(prop: any): NotionFile | null {
+  const files = (prop?.files ?? []) as NotionFile[];
+  return files.find((f) => f.type === "file" || f.type === "external") ?? null;
+}
+
+function fileUrl(file: NotionFile): string {
+  return file.type === "file" ? file.file.url : file.external.url;
+}
+
+function fingerprint(value: string): string {
+  // Small, stable, non-cryptographic hash (FNV-1a). Only used as a cache key.
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+function featuredImageVersion(prop: any): string | null {
+  const file = firstFile(prop);
+  if (!file) return null;
+  // Notion's own file links are signed and expire after about an hour, so
+  // drop the query string: the path alone identifies the uploaded file.
+  const url = fileUrl(file);
+  const stable = file.type === "file" ? url.split("?")[0] : url;
+  return fingerprint(`${file.name}|${stable}`);
+}
+
+/**
+ * Returns a working link to a page's featured image, asked for fresh from
+ * Notion each time because uploaded-file links expire after about an hour.
+ */
+export async function fetchFeaturedImageUrl(pageId: string): Promise<string | null> {
+  if (!notionConfigured()) return null;
+  const page = await notionFetch(`/pages/${pageId}`, undefined, 0, true);
+  const file = firstFile(page?.properties?.[FEATURED_IMAGE_PROPERTY]);
+  return file ? fileUrl(file) : null;
+}
+
+// ---------------------------------------------------------------------------
+
 async function pageToPost(page: NotionPage): Promise<NotionPost | null> {
   const props = page.properties;
   const title = plain(props.Title);
@@ -228,6 +294,7 @@ async function pageToPost(page: NotionPage): Promise<NotionPost | null> {
   const published = status === "Published";
 
   return {
+    pageId: page.id,
     slug: plain(props.Slug) || slugify(title),
     title,
     date: props.Date?.date?.start ?? page.created_time,
@@ -237,6 +304,7 @@ async function pageToPost(page: NotionPage): Promise<NotionPost | null> {
     ),
     draft: !published,
     markdown: renderBlocks(await fetchChildren(page.id)),
+    featuredImageVersion: featuredImageVersion(props[FEATURED_IMAGE_PROPERTY]),
   };
 }
 

@@ -17,6 +17,8 @@ export type PostFrontmatter = {
   /** Set when the canonical version lives elsewhere (e.g. a Medium cross-post). */
   canonicalUrl?: string;
   draft?: boolean;
+  /** Featured photo for a local MDX post: a path under public/ or a full URL. */
+  image?: string;
 };
 
 export type Post = {
@@ -27,6 +29,10 @@ export type Post = {
   format: "mdx" | "md";
   readingTime: string;
   author: Author;
+  /** Where the featured photo is served from on this site, if the post has one. */
+  featuredImage: string | null;
+  /** Set for Notion posts, so the featured photo can be looked up fresh. */
+  notionPageId?: string;
 };
 
 export type PostMeta = Omit<Post, "content">;
@@ -44,6 +50,7 @@ function readLocalPost(slug: string): Post {
     format: "mdx",
     readingTime: readingTime(content).text,
     author: getAuthor(frontmatter.author),
+    featuredImage: frontmatter.image ?? null,
   };
 }
 
@@ -72,6 +79,10 @@ const getNotionPosts = cache(async (): Promise<Post[]> => {
       format: "md" as const,
       readingTime: readingTime(p.markdown).text,
       author: getAuthor(defaultAuthorKey),
+      featuredImage: p.featuredImageVersion
+        ? featuredImagePath(p.slug, p.featuredImageVersion)
+        : null,
+      notionPageId: p.pageId,
     }));
   } catch (error) {
     // Never take the whole site down because Notion is unreachable.
@@ -128,6 +139,16 @@ export async function getPostsByTag(tag: string): Promise<PostMeta[]> {
   return (await getAllPosts()).filter((post) =>
     (post.frontmatter.tags ?? []).map(tagSlug).includes(tagSlug(tag))
   );
+}
+
+/**
+ * Stable link to a Notion post's featured photo on this site. The version
+ * changes when the photo is replaced, so browsers and the CDN pick up the new
+ * one straight away.
+ */
+export function featuredImagePath(slug: string, version: string, size?: "og"): string {
+  const qs = new URLSearchParams({ v: version, ...(size ? { size } : {}) });
+  return `/posts/${slug}/featured-image?${qs}`;
 }
 
 export function tagSlug(tag: string): string {

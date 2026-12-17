@@ -33,7 +33,7 @@ async function loadGoogleFont(family: string, text: string) {
 // Reads the logo from disk, falling back to the live site, and returns null
 // if both fail so the card still renders (without the logo) instead of a 500.
 async function loadLogo(): Promise<string | null> {
-  const file = "logos/merlin-mark-transparent.png";
+  const file = "logos/merlin-mark-white.png";
   try {
     const buf = await readFile(join(process.cwd(), "public", file));
     return `data:image/png;base64,${buf.toString("base64")}`;
@@ -111,7 +111,7 @@ export default async function Image({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f7f7f6",
+          background: "#103f4c",
           padding: "72px 88px",
           fontFamily: "Figtree, Helvetica, Arial, sans-serif",
         }}
@@ -124,7 +124,7 @@ export default async function Image({
               fontSize: 22,
               letterSpacing: 4,
               textTransform: "uppercase",
-              color: "#08677b",
+              color: "#9fd7e1",
               fontWeight: 600,
             }}
           >
@@ -140,7 +140,7 @@ export default async function Image({
             fontWeight: 500,
             fontSize: titleSize,
             lineHeight: 1.1,
-            color: "#1a1a19",
+            color: "#ffffff",
             maxWidth: 980,
           }}
         >
@@ -159,12 +159,12 @@ export default async function Image({
               display: "flex",
               flexDirection: "column",
               fontSize: 24,
-              color: "#444443",
+              color: "#cfebf0",
               lineHeight: 1.5,
             }}
           >
             <span>By Jeremy Ross</span>
-            <span style={{ color: "#08677b", fontWeight: 600 }}>merlinleadership.com</span>
+            <span style={{ color: "#ff914d", fontWeight: 600 }}>merlinleadership.com</span>
           </div>
           {logoSrc && (
             // eslint-disable-next-line @next/next/no-img-element

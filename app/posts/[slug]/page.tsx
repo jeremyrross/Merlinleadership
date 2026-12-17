@@ -150,7 +150,7 @@ export default async function PostPage({
               decoding="async"
             />
             {frontmatter.imageCaption ? (
-              <figcaption className="mt-2 px-5 sm:px-0 text-xs text-neutral-500">
+              <figcaption className="mt-2 px-5 sm:px-0 text-right text-[11px] text-neutral-400">
                 {frontmatter.imageCaption}
               </figcaption>
             ) : null}

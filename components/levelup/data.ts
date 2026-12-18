@@ -61,7 +61,7 @@ export const leaks: Leak[] = [
   {
     id: 2,
     name: "No practice or follow-up",
-    short: "Training happens as an event, then fades within weeks.",
+    short: "Training is a one-time event. Without practice or check-ins afterward, it fades within weeks.",
     steps: [
       "End every session with one small thing each leader will try on a real situation that week.",
       "Add a two-week check-in after each session: what did you try, what happened, what's next?",
@@ -70,8 +70,8 @@ export const leaks: Leak[] = [
   },
   {
     id: 3,
-    name: "The boss doesn't reinforce it",
-    short: "Leaders learn one thing, then their manager expects another.",
+    name: "Their boss doesn't back it up",
+    short: "Leaders learn one way to lead in training, then their own manager expects something else.",
     steps: [
       "Send each leader's manager a one-page summary of what their person is working on.",
       "Ask managers to spend five minutes of every one-on-one on that one skill.",
@@ -80,8 +80,8 @@ export const leaks: Leak[] = [
   },
   {
     id: 4,
-    name: "Not built into how work runs",
-    short: "What leaders learn lives in a binder, not in the routines.",
+    name: "Not part of the daily routine",
+    short: "What leaders learn stays in a binder. It never makes it into meetings, reviews or everyday work.",
     steps: [
       "Pick one routine, like the weekly huddle, and build one new habit into its agenda.",
       "Write down what a good leader does here in six or seven plain lines.",
@@ -91,7 +91,7 @@ export const leaks: Leak[] = [
   {
     id: 5,
     name: "Nobody measures the change",
-    short: "You know who attended. Nobody can say what changed.",
+    short: "You track who went to training, but nobody checks whether leaders act any differently afterward.",
     steps: [
       "Before training, write down two behaviours you expect to see more of.",
       "At 45 and 90 days, ask each leader's team a few short questions about those behaviours.",
@@ -100,8 +100,8 @@ export const leaks: Leak[] = [
   },
   {
     id: 6,
-    name: "Results only, people left behind",
-    short: "Leaders are judged on the numbers, not on how they lead.",
+    name: "Judged on numbers alone",
+    short: "Leaders are rated on their results, not on how they lead and grow their people.",
     steps: [
       "Add one people measure, like team turnover or engagement, to how you review every leader.",
       "For your next change, ask leaders to check in with their teams at 30, 60 and 90 days.",
@@ -160,30 +160,30 @@ export function bandFor(score: number): Band {
     return {
       name: "Getting Started",
       meaning:
-        "Leadership development here is mostly left to chance. New leaders learn on the job, and results and culture pay for it.",
+        "Your new leaders are mostly on their own. They learn by trial and error, and your team and your results feel it.",
     };
   if (score <= 40)
     return {
       name: "Emerging",
       meaning:
-        "A few good pieces are in place, but most development is one-off. Leaders slip back to the old way within weeks.",
+        "You have some good pieces, like a course or a workshop. But the training is a one-time thing, and leaders slip back to old habits within weeks.",
     };
   if (score <= 60)
     return {
       name: "Developing",
       meaning:
-        "Some of it holds, but there are one or two clear gaps, usually the manager or the follow-up.",
+        "Some of what your leaders learn sticks. One or two gaps hold the rest back, most often no follow-up after training or a boss who doesn't back it up.",
     };
   if (score <= 80)
     return {
       name: "Strong",
       meaning:
-        "Most of your development turns into real change. Closing your biggest gap would make it consistent.",
+        "Most of what your leaders learn turns into real change. Close your biggest gap and it will happen every time, not just most of the time.",
     };
   return {
     name: "Leading the Way",
     meaning:
-      "Development is built into how work runs here. Your next gain is proving it, and keeping it as people change roles.",
+      "Growing leaders is part of how your organization works. The next step is showing the results in numbers, and keeping it going as people change roles.",
   };
 }
 

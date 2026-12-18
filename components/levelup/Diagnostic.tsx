@@ -232,7 +232,13 @@ export default function Diagnostic() {
         </div>
       )}
 
-      <div className="mx-auto max-w-[760px] px-5 sm:px-8 py-10 sm:py-16">
+      {/* The opening screen uses the site header's width. The question screens stay a
+          little narrower so each question reads as one focused step. */}
+      <div
+        className={`mx-auto px-5 sm:px-8 py-10 sm:py-16 ${
+          screen.kind === "intro" ? "max-w-[1120px] md:px-12" : "max-w-[880px]"
+        }`}
+      >
         {showChrome && (
           <div className="mb-8 flex items-center justify-between text-[13px] text-neutral-500">
             <button
@@ -446,28 +452,30 @@ function NextButton({
 
 function Intro({ onStart }: { onStart: () => void }) {
   return (
-    <div className={s.stagger}>
-      <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[.12em] text-teal-700">
-        <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden />
-        Free leadership diagnostic
-      </p>
-      <h1 className="mt-5 text-[34px] sm:text-[52px] font-bold leading-[1.05] tracking-[-0.025em] text-neutral-900 text-balance">
-        How much of your leadership development{" "}
-        <span className="font-serif font-medium italic text-teal-700">actually sticks?</span>
-      </h1>
-      <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-neutral-600">
-        Most leadership training fades within weeks. This diagnostic shows how much of yours holds,
-        and your biggest gap.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
-        <span>⏱ About 6 minutes</span>
-        <span>12 questions</span>
-        <span>Your score right away</span>
+    <div className={`grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 ${s.stagger}`}>
+      <div>
+        <p className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3 py-1 text-[12px] font-semibold uppercase tracking-[.12em] text-teal-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden />
+          Free leadership diagnostic
+        </p>
+        <h1 className="mt-5 text-[34px] sm:text-[52px] lg:text-[56px] font-bold leading-[1.05] tracking-[-0.025em] text-neutral-900 text-balance">
+          How much of your leadership development{" "}
+          <span className="font-serif font-medium italic text-teal-700">actually sticks?</span>
+        </h1>
+        <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-neutral-600">
+          Most leadership training fades within weeks. This diagnostic shows how much of yours holds,
+          and your biggest gap.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
+          <span>⏱ About 6 minutes</span>
+          <span>12 questions</span>
+          <span>Your score right away</span>
+        </div>
       </div>
 
-      <div className="mt-10">
+      <div className="lg:rounded-xl lg:border lg:border-neutral-200/80 lg:bg-white/60 lg:p-7 lg:shadow-sm">
         <p className="text-[13px] font-semibold text-neutral-700">Finish the diagnostic to unlock:</p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
           {rewards.map((r) => (
             <div
               key={r.title}
@@ -483,26 +491,26 @@ function Intro({ onStart }: { onStart: () => void }) {
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="mt-10 flex flex-wrap items-center gap-4">
-        <button
-          type="button"
-          onClick={onStart}
-          className="group inline-flex items-center gap-2 rounded-md bg-orange-500 px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-base hover:bg-orange-600 hover:shadow-lg active:scale-[.98]"
-        >
-          Start the diagnostic
-          <span className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden>
-            →
+        <div className="mt-8 lg:mt-7 flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={onStart}
+            className="group inline-flex items-center gap-2 rounded-md bg-orange-500 px-7 py-3.5 text-base font-semibold text-white shadow-md transition-all duration-base hover:bg-orange-600 hover:shadow-lg active:scale-[.98]"
+          >
+            Start the diagnostic
+            <span className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden>
+              →
+            </span>
+          </button>
+          <span className="text-[13px] text-neutral-400">
+            Press <kbd className="rounded border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">Enter</kbd>
           </span>
-        </button>
-        <span className="text-[13px] text-neutral-400">
-          Press <kbd className="rounded border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[11px]">Enter</kbd>
-        </span>
+        </div>
+        <p className="mt-6 text-[13px] text-neutral-400">
+          Built for HR and L&amp;D leaders, founders and owners, and leaders of leaders.
+        </p>
       </div>
-      <p className="mt-6 text-[13px] text-neutral-400">
-        Built for HR and L&amp;D leaders, founders and owners, and leaders of leaders.
-      </p>
     </div>
   );
 }

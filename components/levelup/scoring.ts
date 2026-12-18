@@ -30,7 +30,6 @@ export type LevelupSubmission = {
   name: string;
   email: string;
   org: string;
-  wantsCall: boolean;
   wantsNotes: boolean;
   pain: string;
   setup: Record<string, string>;

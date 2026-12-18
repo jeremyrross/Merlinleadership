@@ -27,7 +27,6 @@ export async function POST(req: NextRequest) {
   const pain = str(body.pain ?? "", 4000);
   const reflection = str(body.reflection ?? "", 4000);
   const budget = str(body.budget ?? "", 40);
-  const wantsCall = body.wantsCall === true;
   const wantsNotes = body.wantsNotes === true;
 
   if (!name) return NextResponse.json({ error: "Invalid name" }, { status: 400 });
@@ -90,7 +89,6 @@ export async function POST(req: NextRequest) {
     name,
     email,
     organization: org || "",
-    "Wants a call": wantsCall ? "Yes" : "No",
     "Wants leadership notes": wantsNotes ? "Yes" : "No",
     Score: results.score,
     Band: results.band.name,

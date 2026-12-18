@@ -919,7 +919,6 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [org, setOrg] = useState("");
-  const [call, setCall] = useState(false);
   const [notes, setNotes] = useState(false);
   const [touched, setTouched] = useState(false);
   const [done, setDone] = useState(false);
@@ -981,7 +980,6 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
                 name: name.trim(),
                 email: email.trim(),
                 org: org.trim(),
-                wantsCall: call,
                 wantsNotes: notes,
                 source: (() => {
                   try {
@@ -995,7 +993,7 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
               }),
             });
             if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-            track("Email submitted", { wants_call: call, wants_notes: notes, level: band.name });
+            track("Email submitted", { wants_notes: notes, level: band.name });
             setDone(true);
           } catch {
             setError("Something went wrong sending your report. Please try again in a moment.");
@@ -1011,9 +1009,6 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
         </div>
         <Field label="Organization" optional value={org} onChange={setOrg} autoComplete="organization" />
 
-        <Check checked={call} onChange={setCall}>
-          I'd like a free 20-minute call to talk through my results.
-        </Check>
         <Check checked={notes} onChange={setNotes}>
           Send me Merlin's leadership notes by email.
         </Check>
@@ -1027,8 +1022,8 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
           {sending ? "Sending…" : <>Send my workbook and report <span aria-hidden>→</span></>}
         </button>
         <p className="text-[12px] leading-relaxed text-neutral-400">
-          We'll only email you your report unless you tick a box above. Your written answers may be used, without
-          your name, to improve Merlin. Suggested next step for your score: {band.next}
+          We'll only email you your report unless you tick the box above. Your written answers may be used, without
+          your name, to improve Merlin.
         </p>
         {error && (
           <p role="alert" className="text-[13px] text-orange-700">

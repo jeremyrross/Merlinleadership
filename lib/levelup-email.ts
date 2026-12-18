@@ -1,5 +1,4 @@
 import { site } from "@/lib/site";
-import { emailLogoAttachment } from "@/lib/email-logo";
 import type { LevelupResults } from "@/components/levelup/scoring";
 
 const SERIF = "Georgia, 'Times New Roman', serif";
@@ -75,8 +74,6 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     ${p(esc(biggest.leak.short))}
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${steps}</table>
     ${r.reflection.trim() ? label("What you'd change first") + quote(r.reflection) : ""}
-    ${label("A good next step")}
-    ${p(esc(band.next))}
     ${
       workbook
         ? p(`Your copy of the Level Up workbook, <a href="${esc(workbook)}" style="color:#08677b;">Getting Ready to Level Up</a>, is ready. Hand it to someone you're getting ready for their next role.`)
@@ -105,8 +102,6 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     biggest.leak.short,
     ...biggest.leak.steps.map((s, i) => `${i + 1}. ${s}`),
     ...(r.reflection.trim() ? ["", "What you'd change first:", r.reflection.trim()] : []),
-    "",
-    `A good next step: ${band.next}`,
     "",
     workbook
       ? `Your copy of the Level Up workbook, Getting Ready to Level Up: ${workbook}`
@@ -140,7 +135,6 @@ export async function sendLevelupReport(r: LevelupReport): Promise<void> {
       subject,
       html,
       text,
-      attachments: [emailLogoAttachment],
       headers: { "List-Unsubscribe": `<mailto:${site.email}?subject=Unsubscribe>` },
     }),
   });

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SubstackEmbed from "@/components/SubstackEmbed";
+import SubscribeSlideIn from "@/components/SubscribeSlideIn";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -159,7 +160,9 @@ export default async function PostPage({
           <div className="h-px bg-neutral-200 my-11" />
         )}
 
-        <MdxContent source={content} format={format} />
+        <div id="post-body">
+          <MdxContent source={content} format={format} />
+        </div>
 
         {/* Footer of the post */}
         <div className="mt-14 pt-8 border-t border-neutral-200 space-y-6">
@@ -178,7 +181,7 @@ export default async function PostPage({
           <AuthorBox author={author} />
         </div>
 
-        <div className="mt-14 pt-9 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_360px] gap-4 sm:gap-6 items-center">
+        <div id="post-subscribe" className="mt-14 pt-9 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_360px] gap-4 sm:gap-6 items-center">
           <p className="font-serif italic font-medium text-2xl leading-snug text-neutral-800 text-balance">
             Good leaders keep learning. Don&apos;t let this be where you stop.
           </p>
@@ -187,6 +190,8 @@ export default async function PostPage({
           </div>
         </div>
       </article>
+
+      <SubscribeSlideIn bodyId="post-body" endId="post-subscribe" />
 
       {related.length > 0 && (
         <section className="mt-16">

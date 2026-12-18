@@ -33,10 +33,23 @@ export default function Privacy() {
             .
           </p>
           <p className="mt-3">
+            <strong className="text-neutral-900 font-medium">If you take the Level Up diagnostic</strong>{" "}
+            at <Link href="/levelup" className="text-teal-700 hover:underline">/levelup</Link> and ask
+            for your report, we collect your first name, email address, organization if you give it,
+            your answers, your score, anything you write in the open questions, and whether you came
+            from our landing page.
+          </p>
+          <p className="mt-3">
             <strong className="text-neutral-900 font-medium">When you visit</strong> the
             site, we collect anonymous traffic statistics, such as which pages
             are viewed, your country, and your browser type. These statistics do not use
             cookies and are not used to identify you personally.
+          </p>
+          <p className="mt-3">
+            <strong className="text-neutral-900 font-medium">On the Level Up diagnostic and its landing page</strong>,
+            we also record how far visitors get, such as which screen they reached and whether they saw their
+            score, so we can see where people stop. This uses a random ID stored in your browser and is not tied
+            to your name or email. We don&apos;t send your answers, what you write or your email address for this.
           </p>
         </section>
 
@@ -44,7 +57,10 @@ export default function Privacy() {
           <h2 className={sectionHeading}>How We Use Your Information</h2>
           <p>
             Your email address is used to send you updates from{" "}
-            {site.name}. Anonymous traffic statistics are used to understand which
+            {site.name}, and, if you take the Level Up diagnostic, to send you your
+            report. We only add you to our updates or contact you about a call if
+            you tick the box asking for it. Your written answers may be used,
+            without your name, to improve {site.name}. Anonymous traffic statistics are used to understand which
             writing is useful and to improve the site. We do not sell, rent, or
             share your personal information with third parties for their own
             purposes.
@@ -74,23 +90,31 @@ export default function Privacy() {
           <ul className="mt-3 space-y-2 list-disc pl-5">
             <li>
               <strong className="text-neutral-900 font-medium">Formspree</strong> stores
-              signups made before we moved to Substack.
+              signups made before we moved to Substack, and Level Up diagnostic
+              answers.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Substack</strong> handles
               signups and sends new writing by email.
             </li>
             <li>
-              <strong className="text-neutral-900 font-medium">Resend</strong> sent
-              emails to people who signed up before we moved to Substack.
+              <strong className="text-neutral-900 font-medium">Resend</strong> sends
+              Level Up diagnostic reports, and sent emails to people who signed up
+              before we moved to Substack.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Cloudflare</strong> delivers
-              the site and provides anonymous traffic statistics.
+              the site, provides anonymous traffic statistics and checks forms
+              for spam.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Vercel</strong> hosts the
               site and provides anonymous traffic statistics.
+            </li>
+            <li>
+              <strong className="text-neutral-900 font-medium">PostHog</strong> records
+              how far visitors get through the Level Up diagnostic and its landing page.
+              This data is stored in Europe.
             </li>
             <li>
               <strong className="text-neutral-900 font-medium">Notion</strong> is where

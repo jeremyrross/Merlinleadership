@@ -16,6 +16,10 @@ function esc(value: string): string {
 // Until then the email holds the report only and says the workbook follows.
 const workbookUrl = () => process.env.LEVELUP_WORKBOOK_URL?.trim() || "";
 
+// Mailing address for the footer (Canada's anti-spam law expects one).
+// Set MAILING_ADDRESS to a PO box or virtual mailbox. Left unset, the line is hidden.
+const mailingAddress = () => process.env.MAILING_ADDRESS?.trim() || "";
+
 export type LevelupReport = {
   name: string;
   email: string;
@@ -83,7 +87,7 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     <p style="margin:24px 0 0 0;font-family:${SERIF};font-style:italic;font-size:18px;color:#1a1a19;">Jeremy</p>
   </td></tr>
   <tr><td style="padding:0 36px 28px 36px;">
-    <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:#737373;">You're getting this because you asked for your results at <a href="${site.url}/levelup" style="color:#737373;">${esc(site.url.replace(/^https?:\/\//, ""))}/levelup</a>.${process.env.MAILING_ADDRESS ? `<br>${esc(process.env.MAILING_ADDRESS)}` : ""}</p>
+    <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:#737373;">You're getting this because you asked for your results at <a href="${site.url}/levelup" style="color:#737373;">${esc(site.url.replace(/^https?:\/\//, ""))}/levelup</a>.${mailingAddress() ? `<br>${esc(mailingAddress())}` : ""}</p>
   </td></tr>
 </table></td></tr></table>
 </body></html>`;
@@ -112,7 +116,7 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     "Jeremy",
     "",
     `You're getting this because you asked for your results at ${site.url}/levelup.`,
-    ...(process.env.MAILING_ADDRESS ? [process.env.MAILING_ADDRESS] : []),
+    ...(mailingAddress() ? [mailingAddress()] : []),
   ].join("\n");
 
   return { subject, html, text };

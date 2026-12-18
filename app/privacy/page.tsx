@@ -58,8 +58,7 @@ export default function Privacy() {
           <p>
             Your email address is used to send you updates from{" "}
             {site.name}, and, if you take the Level Up diagnostic, to send you your
-            report. We only add you to our updates or contact you about a call if
-            you tick the box asking for it. Your written answers may be used,
+            report. We only add you to our updates if you tick the box asking for it. Your written answers may be used,
             without your name, to improve {site.name}. Anonymous traffic statistics are used to understand which
             writing is useful and to improve the site. We do not sell, rent, or
             share your personal information with third parties for their own

@@ -152,7 +152,7 @@ export const budgetOptions: Choice[] = [
   { value: "notme", label: "Not my decision" },
 ];
 
-export type Band = { name: string; meaning: string; next: string };
+export type Band = { name: string; meaning: string };
 
 // Leadership Readiness Score: five levels.
 export function bandFor(score: number): Band {
@@ -161,34 +161,29 @@ export function bandFor(score: number): Band {
       name: "Getting Started",
       meaning:
         "Leadership development here is mostly left to chance. New leaders learn on the job, and results and culture pay for it.",
-      next: "A free 30-minute call to pick one team for a 90-day pilot.",
     };
   if (score <= 40)
     return {
       name: "Emerging",
       meaning:
         "A few good pieces are in place, but most development is one-off. Leaders slip back to the old way within weeks.",
-      next: "A free 30-minute call to pick one team for a 90-day pilot.",
     };
   if (score <= 60)
     return {
       name: "Developing",
       meaning:
         "Some of it holds, but there are one or two clear gaps, usually the manager or the follow-up.",
-      next: "A 90-day pilot on one team, aimed at your biggest gap and measured at 45 and 90 days.",
     };
   if (score <= 80)
     return {
       name: "Strong",
       meaning:
         "Most of your development turns into real change. Closing your biggest gap would make it consistent.",
-      next: "A 90-day pilot on your biggest gap, measured at 45 and 90 days.",
     };
   return {
     name: "Leading the Way",
     meaning:
       "Development is built into how work runs here. Your next gain is proving it, and keeping it as people change roles.",
-    next: "A 45 and 90 day scorecard to show the change, or a diagnostic on another level of leaders.",
   };
 }
 

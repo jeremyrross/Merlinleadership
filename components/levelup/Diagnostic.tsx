@@ -846,7 +846,7 @@ function Results({
 
       <div className="mt-10 border-t border-neutral-200 pt-8">
         <p className="font-serif text-[26px] sm:text-[34px] font-medium leading-[1.25] tracking-[-0.01em] text-neutral-900 text-balance">
-          About <span className="text-orange-600">{100 - score}</span> of every $100, or every 100 hours, you put
+          About <span className="text-orange-600">{100 - score}</span> of every 100 hours, or every $100, you put
           into developing leaders may not be turning into lasting change.
         </p>
         <p className="mt-3 text-[12px] text-neutral-400">Based on your responses.</p>

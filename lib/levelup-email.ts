@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { site, absoluteUrl } from "@/lib/site";
 import type { LevelupResults } from "@/components/levelup/scoring";
 
 const SERIF = "Georgia, 'Times New Roman', serif";
@@ -12,9 +12,11 @@ function esc(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
-// Set LEVELUP_WORKBOOK_URL once the workbook PDF is hosted somewhere public.
-// Until then the email holds the report only and says the workbook follows.
-const workbookUrl = () => process.env.LEVELUP_WORKBOOK_URL?.trim() || "";
+// The workbook PDF lives at an unlisted address on the site (public/files/getting-ready-to-level-up-5s9pef33.pdf).
+// Nothing on the site links to it and it's kept out of search (see next.config.mjs).
+// LEVELUP_WORKBOOK_URL can point the email somewhere else if the file ever moves.
+export const WORKBOOK_PATH = "/files/getting-ready-to-level-up-5s9pef33.pdf";
+const workbookUrl = () => process.env.LEVELUP_WORKBOOK_URL?.trim() || absoluteUrl(WORKBOOK_PATH);
 
 // Mailing address for the footer (Canada's anti-spam law expects one).
 // Set MAILING_ADDRESS to a PO box or virtual mailbox. Left unset, the line is hidden.
@@ -80,7 +82,9 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     ${r.reflection.trim() ? label("What you'd change first") + quote(r.reflection) : ""}
     ${
       workbook
-        ? p(`Your copy of the Level Up workbook, <a href="${esc(workbook)}" style="color:#08677b;">Getting Ready to Level Up</a>, is ready. Hand it to someone you're getting ready for their next role.`)
+        ? label("Your Level Up workbook") +
+          p("Getting Ready to Level Up is yours to keep. Hand it to someone you're getting ready for their next role.") +
+          `<p style="margin:4px 0 18px 0;"><a href="${esc(workbook)}" style="display:inline-block;padding:12px 22px;border-radius:6px;background:#f97316;font-family:${SANS};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">Download the workbook (PDF)</a></p>`
         : p("Your copy of the Level Up workbook, Getting Ready to Level Up, follows in a separate email.")
     }
     ${p(`If you'd like to talk any of this through, just reply. It comes straight to me.`)}
@@ -108,7 +112,7 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     ...(r.reflection.trim() ? ["", "What you'd change first:", r.reflection.trim()] : []),
     "",
     workbook
-      ? `Your copy of the Level Up workbook, Getting Ready to Level Up: ${workbook}`
+      ? `Your Level Up workbook: Getting Ready to Level Up is yours to keep. Hand it to someone you're getting ready for their next role.\nDownload the workbook (PDF): ${workbook}`
       : "Your copy of the Level Up workbook, Getting Ready to Level Up, follows in a separate email.",
     "",
     "If you'd like to talk any of this through, just reply. It comes straight to me.",

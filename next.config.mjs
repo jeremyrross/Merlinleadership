@@ -34,7 +34,12 @@ const nextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // The Level Up workbook is only for people who finish the diagnostic, so keep
+      // its file out of search results. (robots.txt alone wouldn't stop indexing.)
+      { source: "/files/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+    ];
   },
   images: {
     remotePatterns: [

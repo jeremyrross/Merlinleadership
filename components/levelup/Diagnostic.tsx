@@ -953,7 +953,7 @@ function EmailStep({ band, answersData }: { band: ReturnType<typeof bandFor>; an
         <p className="text-[13px] font-semibold uppercase tracking-[.12em] text-teal-700">You're all set</p>
         <h3 className="mt-2 text-[24px] font-bold text-neutral-900">Thanks, {name.trim()}.</h3>
         <p className="mt-2 text-neutral-700">
-          Your full report is on its way to {email.trim()}. Your Level Up workbook follows in a separate email.
+          Your full report and a link to download your Level Up workbook are on their way to {email.trim()}.
           If the report isn't there in a few minutes, check your spam folder.
         </p>
       </section>

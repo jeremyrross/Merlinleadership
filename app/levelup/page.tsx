@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import StartPage, { type StartContent } from "@/components/landing/StartPage";
+import StartPage, { Highlight, type StartContent } from "@/components/landing/StartPage";
 
 export const metadata: Metadata = {
   title: "When leaders aren't ready, you pay for it",
@@ -19,8 +19,12 @@ const content: StartContent = {
     </>
   ),
   sub: "A free 6-minute diagnostic for HR and L&D leaders, founders and owners. See how ready your leaders are, and where to start.",
-  workbook:
-    "Finish it and we'll send you a free workbook, so your leaders and future leaders are ready before they're promoted.",
+  workbook: (
+    <>
+      Finish it and we&apos;ll send you a <Highlight>free workbook</Highlight>, so your leaders and future leaders
+      are ready before they&apos;re promoted.
+    </>
+  ),
   gets: [
     {
       title: "The Level Up workbook",

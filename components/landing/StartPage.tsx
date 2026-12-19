@@ -12,7 +12,7 @@ export type StartContent = {
   pill: string;
   headline: ReactNode;
   sub: string;
-  workbook?: string;
+  workbook?: ReactNode;
   gets: { title: string; line: string }[];
 };
 
@@ -78,7 +78,7 @@ export default function StartPage({ c }: { c: StartContent }) {
           </div>
         </div>
         <p className="mt-12 border-t border-neutral-200 pt-5 text-[13px] text-neutral-400">
-          Made by Jeremy Ross of Merlin Leadership, after over twenty years in leadership roles.
+          © 2026 Merlin Leadership. All rights reserved.
         </p>
       </div>
     </main>
@@ -91,5 +91,26 @@ function LockIcon() {
       <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="#a3a3a1" strokeWidth="1.8" />
       <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="#a3a3a1" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
+  );
+}
+
+// Hand-drawn teal highlighter, the same mark the Level Up workbook PDF uses:
+// brand teal at about 30 to 40% as a soft gradient, uneven rounded ends, a slight tilt.
+export function Highlight({ children }: { children: ReactNode }) {
+  return (
+    <span
+      className="inline-block whitespace-nowrap"
+      style={{
+        transform: "rotate(-1.5deg)",
+        lineHeight: 1.15,
+        background:
+          "linear-gradient(97deg, rgba(0,151,178,0.10) 0%, rgba(0,151,178,0.38) 7%, rgba(0,151,178,0.30) 55%, rgba(0,151,178,0.42) 93%, rgba(0,151,178,0.14) 100%)",
+        borderRadius: "0.9em 0.2em 1em 0.25em / 0.5em 0.9em 0.35em 0.7em",
+        padding: "0.04em 0.36em 0.08em 0.3em",
+        margin: "0 -0.12em",
+      }}
+    >
+      {children}
+    </span>
   );
 }

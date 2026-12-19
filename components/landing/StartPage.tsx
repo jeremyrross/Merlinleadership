@@ -99,7 +99,7 @@ function LockIcon() {
 export function Highlight({ children }: { children: ReactNode }) {
   return (
     <span
-      className="inline-block whitespace-nowrap"
+      className="inline-block whitespace-nowrap font-semibold"
       style={{
         transform: "rotate(-1.5deg)",
         lineHeight: 1.15,

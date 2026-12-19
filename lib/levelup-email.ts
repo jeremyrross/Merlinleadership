@@ -112,7 +112,7 @@ export function buildLevelupReportEmail(r: LevelupReport): { subject: string; ht
     ...(r.reflection.trim() ? ["", "What you'd change first:", r.reflection.trim()] : []),
     "",
     workbook
-      ? `Your Level Up workbook: Getting Ready to Level Up is yours to keep. Hand it to someone you're getting ready for their next role.\nDownload the workbook (PDF): ${workbook}`
+      ? `Your Level Up workbook, Getting Ready to Level Up, is yours to keep. Hand it to someone you're getting ready for their next role.\nDownload the workbook (PDF): ${workbook}`
       : "Your copy of the Level Up workbook, Getting Ready to Level Up, follows in a separate email.",
     "",
     "If you'd like to talk any of this through, just reply. It comes straight to me.",
